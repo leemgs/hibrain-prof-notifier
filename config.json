@@ -6,5 +6,6 @@
   ],
   "max_links": 2,
   "faculty_include_terms": ["교수", "교원", "초빙", "임용"],
-  "faculty_exclude_terms": ["Post-Doc", "Postdoc", "Post Doc", "포닥", "박사후", "시간강사"]
+  "faculty_exclude_terms": ["Post-Doc", "Postdoc", "Post Doc", "포닥", "박사후", "시간강사"],
+  "industry_academic_terms": ["산학"]
 }

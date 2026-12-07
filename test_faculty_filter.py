@@ -15,7 +15,7 @@
 
 import sys
 
-from main import is_faculty_posting
+from main import is_faculty_posting, is_industry_academic_posting
 
 # (제목, 기대값)  기대값 True = 수집(이메일 발송 대상), False = 제외
 CASES = [
@@ -43,6 +43,24 @@ CASES = [
 ]
 
 
+# (제목, 기대값)  이메일에서 '산학' 배경색으로 강조할 대상인지 여부.
+#   True  = 산학 교수 공고 → 앰버 톤 배경/배지로 강조
+#   False = 일반 전임교원 등 → 기존 스타일 유지
+IA_CASES = [
+    # ── 산학 교수 → 강조 대상 ─────────────────────────────────
+    ("경희대학교 2027학년도 산학협력중점교수 초빙", True),
+    ("명지대학교 산학중점교수 채용", True),
+    ("아주대학교 산학협력교수 모집", True),
+    ("수원대학교 겸임교수(산학) 채용", True),
+    ("성결대학교 2027학년도 1학기 전임교원 (정년/연구/산학협력) 초빙", True),
+    ("국립부경대학교 2027학년도 전기 전임교원 초빙 (일반 전임교원/산학협력중점교수)", True),
+    # ── 일반 전임교원 → 강조하지 않음 ─────────────────────────
+    ("아주대학교 2027학년도 1학기 전임교원 초빙", False),
+    ("성균관대학교 전자전기공학부 전임교원 초빙", False),
+    ("경희대학교 서울캠퍼스 2027학년도 2학기 교수 초빙", False),
+]
+
+
 def main() -> int:
     failures = []
     for title, expected in CASES:
@@ -52,6 +70,15 @@ def main() -> int:
             failures.append((title, expected, actual))
         print(f"  [{status}] expected={expected!s:5} actual={actual!s:5}  {title}")
 
+    print("\n── 산학 교수 공고 강조(is_industry_academic_posting) ──")
+    for title, expected in IA_CASES:
+        actual = is_industry_academic_posting(title)
+        status = "OK " if actual == expected else "FAIL"
+        if actual != expected:
+            failures.append((title, expected, actual))
+        print(f"  [{status}] expected={expected!s:5} actual={actual!s:5}  {title}")
+
+    total = len(CASES) + len(IA_CASES)
     print()
     if failures:
         print(f"❌ {len(failures)}개 케이스 실패:")
@@ -59,7 +86,7 @@ def main() -> int:
             print(f"   - {title}  (기대 {exp}, 실제 {act})")
         return 1
 
-    print(f"✅ 전체 {len(CASES)}개 케이스 통과 — 산학 교수 공고 정상 포함 확인")
+    print(f"✅ 전체 {total}개 케이스 통과 — 산학 교수 공고 포함 및 강조 판별 확인")
     return 0
 
 

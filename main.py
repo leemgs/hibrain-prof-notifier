@@ -43,6 +43,13 @@ FACULTY_EXCLUDE_TERMS = CONFIG.get("faculty_exclude_terms") or [
     "Post-Doc", "Postdoc", "Post Doc", "포닥", "박사후", "시간강사",
 ]
 
+# 산학협력(산학) 교수 채용을 눈에 띄게 강조하기 위한 신호어.
+#  - "산학협력중점교수", "산학중점교수", "산학협력교수", "겸임교수(산학)",
+#    "전임교원(산학협력)" 등 제목에 '산학'이 포함된 교수 공고를 강조 대상으로 본다.
+#  - 수집 단계(is_faculty_posting)를 이미 통과한 제목에만 적용되므로
+#    "산학장학생" 같은 비교수 공고는 애초에 이 함수까지 도달하지 않는다.
+INDUSTRY_ACADEMIC_TERMS = CONFIG.get("industry_academic_terms") or ["산학"]
+
 
 def recruit_key(url: str) -> str:
     """공고 URL에서 채용 고유번호(/recruits/{id})를 추출해 중복 판별 키로 사용한다.
@@ -65,6 +72,18 @@ def is_faculty_posting(title: str) -> bool:
     if any(ex.lower() in low for ex in FACULTY_EXCLUDE_TERMS):
         return False
     return any(inc.lower() in low for inc in FACULTY_INCLUDE_TERMS)
+
+
+def is_industry_academic_posting(title: str) -> bool:
+    """공고 제목이 '산학협력(산학) 교수' 채용인지 판별한다.
+
+    제목에 INDUSTRY_ACADEMIC_TERMS(기본값: '산학')의 단어가 하나라도 있으면
+    산학 교수 공고로 보고 이메일에서 배경색으로 강조한다.
+    """
+    if not title:
+        return False
+    low = title.lower()
+    return any(term.lower() in low for term in INDUSTRY_ACADEMIC_TERMS)
 
 # 전역 세션 및 기본 헤더 설정 (403 완화용)
 SESSION = requests.Session()
@@ -362,7 +381,8 @@ def build_email_body(matches: dict, ip: str | None = None):
         if link_periods:
             for i, (u, _period, title) in enumerate(link_periods, start=1):
                 if title:
-                    lines.append(f"  - 관련 링크 {i}: [{title}] {u}")
+                    ia_tag = "🤝[산학] " if is_industry_academic_posting(title) else ""
+                    lines.append(f"  - 관련 링크 {i}: {ia_tag}[{title}] {u}")
                 else:
                     lines.append(f"  - 관련 링크 {i}: {u}")
         else:
@@ -407,6 +427,7 @@ def build_email_html(matches: dict, ip: str | None = None):
         count = len(link_periods)
 
         link_rows = []
+        ia_count = 0  # 이 카드의 산학 교수 공고 건수
         if link_periods:
             for i, (u, period, title) in enumerate(link_periods, start=1):
                 title_html = _esc(title) if title else "공고 바로가기"
@@ -414,26 +435,65 @@ def build_email_html(matches: dict, ip: str | None = None):
                     f'<span style="color:#64748b;font-size:12px;margin-left:32px;">🗓 {_esc(period)}</span>'
                     if period and period != "(모집기간 정보 없음)" else ""
                 )
+
+                is_ia = is_industry_academic_posting(title or "")
+                if is_ia:
+                    ia_count += 1
+                    # 산학 교수 공고: 따뜻한 앰버 톤 배경으로 강조
+                    link_color = "#b45309"            # amber-700
+                    index_bg = "#f59e0b"              # amber-500 (번호 배지)
+                    td_style = (
+                        "padding:12px 14px;vertical-align:top;"
+                        "background:#fffbeb;border:1px solid #fcd34d;"
+                        "border-left:4px solid #f59e0b;border-radius:10px;"
+                    )
+                    # 제목에 형광펜 효과 + '산학' 배지
+                    title_block = (
+                        '<span style="display:inline-block;background:#f59e0b;color:#ffffff;'
+                        'font-size:11px;font-weight:800;padding:2px 9px;border-radius:20px;'
+                        'margin-right:8px;vertical-align:middle;white-space:nowrap;">🤝 산학</span>'
+                        f'<a href="{_esc(u)}" target="_blank" '
+                        f'style="color:{link_color};text-decoration:none;font-size:15px;'
+                        'word-break:break-word;font-weight:800;background:#fef3c7;'
+                        'padding:1px 4px;border-radius:4px;box-decoration-break:clone;'
+                        '-webkit-box-decoration-break:clone;">'
+                        f'{title_html} →</a>'
+                    )
+                else:
+                    link_color = accent
+                    index_bg = accent
+                    td_style = "padding:8px 0;vertical-align:top;"
+                    title_block = (
+                        f'<a href="{_esc(u)}" target="_blank" '
+                        f'style="color:{link_color};text-decoration:none;font-size:15px;'
+                        'word-break:break-word;font-weight:700;">'
+                        f'{title_html} →</a>'
+                    )
+
                 link_rows.append(
                     f'''
                     <tr>
-                      <td style="padding:8px 0;vertical-align:top;">
+                      <td style="{td_style}">
                         <span style="display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;
-                                     background:{accent};color:#ffffff;border-radius:11px;font-size:12px;font-weight:700;
+                                     background:{index_bg};color:#ffffff;border-radius:11px;font-size:12px;font-weight:700;
                                      margin-right:10px;">{i}</span>
-                        <a href="{_esc(u)}" target="_blank"
-                           style="color:{accent};text-decoration:none;font-size:15px;word-break:break-word;font-weight:700;">
-                           {title_html} →
-                        </a>
+                        {title_block}
                         {period_html}
                         <div style="color:#94a3b8;font-size:11px;margin:3px 0 0 32px;word-break:break-all;">{_esc(u)}</div>
                       </td>
-                    </tr>'''
+                    </tr>
+                    <tr><td style="height:8px;line-height:8px;font-size:0;">&nbsp;</td></tr>'''
                 )
         else:
             link_rows.append(
                 '<tr><td style="padding:6px 0;color:#94a3b8;font-size:14px;">교수 임용 공고 링크 없음</td></tr>'
             )
+
+        ia_badge = (
+            '<span style="display:inline-block;background:#f59e0b;color:#ffffff;font-size:12px;font-weight:700;'
+            f'padding:5px 12px;border-radius:20px;margin-right:6px;">🤝 산학 {ia_count}건</span>'
+            if ia_count else ""
+        )
 
         cards.append(
             f'''
@@ -446,7 +506,7 @@ def build_email_html(matches: dict, ip: str | None = None):
                     <tr>
                       <td style="font-size:18px;font-weight:800;color:#0f172a;">🎓 {_esc(kw)}</td>
                       <td align="right" style="white-space:nowrap;">
-                        <span style="display:inline-block;background:#f1f5f9;color:#475569;font-size:12px;font-weight:600;
+                        {ia_badge}<span style="display:inline-block;background:#f1f5f9;color:#475569;font-size:12px;font-weight:600;
                                      padding:5px 12px;border-radius:20px;">교수 임용 공고 {count}건</span>
                       </td>
                     </tr>
