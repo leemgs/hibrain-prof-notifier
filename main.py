@@ -619,7 +619,8 @@ def smtp_connection_test() -> bool:
     log(f"[SMTP 연결 테스트] User : {smtp_user or '(미설정)'}")
 
     if smtp_pass:
-        masked = smtp_pass[:4] + "*" * (len(smtp_pass) - 4)
+        # 비밀번호는 일부라도 로그/Issue에 남기지 않는다 (길이만 표시)
+        masked = "*" * len(smtp_pass)
         log(f"[SMTP 연결 테스트] Pass : {masked} (길이: {len(smtp_pass)}자)")
         if len(smtp_pass) == 16:
             log("[SMTP 연결 테스트] 비밀번호 길이 16자 → Gmail 앱 비밀번호 형식 정상")
