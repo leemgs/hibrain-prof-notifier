@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-12T23:20:50.067221+09:00",
-  "date_range": "2026-12-07 to 2026-12-11",
-  "total_universities": 9,
+  "last_updated": "2026-12-19T13:39:36.361195+09:00",
+  "date_range": "2026-12-14 to 2026-12-18",
+  "total_universities": 8,
   "status_list": [
     {
       "university": "강남대학교",
@@ -9,63 +9,55 @@
       "links": [
         "https://m.hibrain.net/recruitment/recruits/3607873?pagekey=3607873&listType=RECOMM&pagesize=5&sortType=AD&limit=25&displayType=TIT&siteid=1&page=1"
       ],
-      "detected_at": "2026-12-11T20:57:56+09:00"
+      "detected_at": "2026-12-14T19:35:23+09:00"
     },
     {
-      "university": "단국대학교",
-      "period": "26.12.09~26.12.14",
+      "university": "명지대학교",
+      "period": "26.12.21~26.12.29",
       "links": [
-        "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3609235?pagekey=3609235&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1"
+        "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3609902?pagekey=3609902&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1"
       ],
-      "detected_at": "2026-12-09T16:33:13+09:00"
-    },
-    {
-      "university": "성균관대학교",
-      "period": "상시",
-      "links": [
-        "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3608813?pagekey=3608813&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1"
-      ],
-      "detected_at": "2026-12-11T20:57:56+09:00"
+      "detected_at": "2026-12-18T11:00:09+09:00"
     },
     {
       "university": "수원대학교",
-      "period": "26.12.16~26.12.25",
+      "period": "26.12.23~26.12.31",
       "links": [
-        "https://m.hibrain.net/recruitment/recruits/3609299?pagekey=3609299&listType=RECOMM&pagesize=5&sortType=AD&limit=25&displayType=TIT&siteid=1&page=1"
+        "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3609299?pagekey=3609299&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1"
       ],
-      "detected_at": "2026-12-11T20:57:56+09:00"
+      "detected_at": "2026-12-18T11:00:09+09:00"
     },
     {
       "university": "수원여자대학교",
-      "period": "26.12.02~26.12.16",
+      "period": "26.12.17~26.12.31",
       "links": [
-        "https://m.hibrain.net/recruitment/recruits/3608275?pagekey=3608275&listType=RECOMM&pagesize=5&sortType=AD&limit=25&displayType=TIT&siteid=1&page=1"
+        "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3610289?pagekey=3610289&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1"
       ],
-      "detected_at": "2026-12-11T20:57:56+09:00"
+      "detected_at": "2026-12-18T11:00:09+09:00"
     },
     {
       "university": "아주대학교",
-      "period": "26.11.26~내일마감",
+      "period": "26.12.16~오늘마감",
       "links": [
-        "https://m.hibrain.net/recruitment/recruits/3607482?pagekey=3607482&listType=RECOMM&pagesize=5&sortType=AD&limit=25&displayType=TIT&siteid=1&page=1"
+        "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3610247?pagekey=3610247&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1"
       ],
-      "detected_at": "2026-12-10T20:10:32+09:00"
+      "detected_at": "2026-12-17T12:07:23+09:00"
     },
     {
       "university": "용인예술과학대학교",
-      "period": "26.12.03~26.12.17",
+      "period": "26.12.03~오늘마감",
       "links": [
         "https://m.hibrain.net/recruitment/recruits/3608496?pagekey=3608496&listType=RECOMM&pagesize=5&sortType=AD&limit=25&displayType=TIT&siteid=1&page=1"
       ],
-      "detected_at": "2026-12-11T20:57:56+09:00"
+      "detected_at": "2026-12-17T12:07:23+09:00"
     },
     {
       "university": "한신대학교",
-      "period": "26.12.08~26.12.15",
+      "period": "26.12.08~내일마감",
       "links": [
         "https://m.hibrain.net/recruitment/recruits/3607994?pagekey=3607994&listType=RECOMM&pagesize=5&sortType=AD&limit=25&displayType=TIT&siteid=1&page=1"
       ],
-      "detected_at": "2026-12-11T20:57:56+09:00"
+      "detected_at": "2026-12-14T19:35:23+09:00"
     },
     {
       "university": "협성대학교",
@@ -73,7 +65,7 @@
       "links": [
         "https://m.hibrain.net/recruitment/recruits/3606827?pagekey=3606827&listType=RECOMM&pagesize=5&sortType=AD&limit=25&displayType=TIT&siteid=1&page=1"
       ],
-      "detected_at": "2026-12-11T20:57:56+09:00"
+      "detected_at": "2026-12-14T19:35:23+09:00"
     }
   ]
 }
