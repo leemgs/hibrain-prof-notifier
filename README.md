@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/repo-logo.svg" alt="hibrain-prof-notifier logo" width="100%">
+</p>
+
 # 📢 Hibrain 임용 공지 알리미
 
 지정한 대학교 키워드가 **Hibrain(하이브레인)** 사이트에 신규로 등록되었는지 자동으로 감지하여
