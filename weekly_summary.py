@@ -168,5 +168,108 @@ def main():
     log(f"주간 현황 파일 업데이트 완료: {output_file_path}")
     log(f"총 {len(aggregated_status)}개 대학교 채용 상태가 집계되었습니다.")
 
+    # 5. 56세 박사 적합도 대시보드 데이터 갱신 (Issue 이력 → data/postings.json → docs/data.json)
+    update_dashboard(issues, repo, token)
+    # GitHub Actions 실행이면 대시보드 데이터까지 함께 커밋·푸시
+    auto_commit_from_actions()
+
+
+# ---------------------------------------------------------
+# 대시보드 데이터 자동 갱신 (56세 희망퇴직 박사 적합도 대시보드)
+# ---------------------------------------------------------
+def update_dashboard(issues, repo, token):
+    """알림 Issue 이력 전체를 data/postings.json 으로 동기화하고 docs/data.json 을 다시 만든다.
+
+    - 과거 이력 전체가 필요하므로 REST 페이지네이션으로 Issue 를 다시 조회한다(실패 시 이번 실행에서
+      받은 최근 100건만으로라도 동기화).
+    - 대시보드 규칙(classifier.py)이 바뀌어도 여기서 매번 재계산되므로 과거 공고에도 자동 반영된다.
+    """
+    try:
+        import postings as postings_mod
+        import build_dashboard
+    except Exception as e:  # 모듈이 없거나 의존성 문제가 있어도 주간 집계 자체는 살린다
+        log(f"[WARN] 대시보드 모듈을 불러오지 못했습니다: {type(e).__name__}: {e}")
+        return None
+
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    store_path = os.path.join(base_dir, "data", "postings.json")
+    out_path = os.path.join(base_dir, "docs", "data.json")
+
+    try:
+        try:
+            all_issues = postings_mod.fetch_all_issues(repo, token)
+        except Exception as e:
+            log(f"[WARN] Issue 전체 조회 실패 — 이번 실행의 Issue {len(issues)}건으로만 동기화: {e}")
+            all_issues = issues
+
+        store = postings_mod.load_store(store_path)
+        stats = postings_mod.sync_issues(all_issues, store)
+        postings_mod.save_store(store, store_path)
+        data = build_dashboard.build_and_write(store_path, out_path)
+        k = data["kpis"]
+        log(f"대시보드 데이터 갱신: 공고 {len(store['postings'])}건(신규 {stats['added']}) · "
+            f"56세 박사 적합 {k['fit_postings']}건 · 산학·비전임 {k['priority_postings']}건 "
+            f"→ {out_path}")
+        return data
+    except Exception as e:
+        log(f"[WARN] 대시보드 데이터 갱신 실패: {type(e).__name__}: {e}")
+        return None
+
+
+def auto_commit_from_actions():
+    """GitHub Actions(self-hosted) 실행에서만 주간 현황 + 대시보드 데이터를 커밋·푸시한다.
+
+    ※ `.github/workflows/weekly-summary.yml` 의 커밋 단계는 `data/university_hiring_status.json`
+      만 `git add` 하도록 되어 있다. 워크플로우 파일은 별도 권한(workflows)이 있어야 수정할 수
+      있으므로, 대시보드 데이터(data/postings.json · docs/data.json)까지 함께 커밋되도록
+      이 스크립트가 직접 커밋한다. 이미 커밋·푸시된 뒤에는 워크플로우의 커밋 단계가
+      "변경 없음"으로 자연스럽게 건너뛴다.
+    """
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return False
+
+    import subprocess
+
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    files = ["data/university_hiring_status.json", "data/postings.json", "docs/data.json"]
+
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=base_dir, capture_output=True, text=True)
+
+    try:
+        git("add", *files)
+        if git("diff", "--cached", "--quiet").returncode == 0:
+            log("자동 커밋: 변경 없음")
+            return False
+
+        commit = git(
+            "-c", "user.name=github-actions[bot]",
+            "-c", "user.email=github-actions[bot]@users.noreply.github.com",
+            "commit", "-m", "chore: Update weekly hiring status and dashboard [skip ci]",
+        )
+        if commit.returncode != 0:
+            log(f"[WARN] 자동 커밋 실패: {commit.stderr.strip()[:300]}")
+            return False
+
+        push = git("push", "origin", "main")
+        if push.returncode != 0:
+            # 원격이 앞서 있는 경우 rebase 후 재시도
+            rebase = git("pull", "--rebase", "--autostash", "origin", "main")
+            if rebase.returncode == 0:
+                push = git("push", "origin", "main")
+
+        if push.returncode == 0:
+            log("자동 커밋·푸시 완료: 주간 현황 + 대시보드 데이터")
+            return True
+
+        # 푸시 실패 → 방금 만든 커밋을 풀어(staged 유지) 워크플로우의 커밋 단계가 이어서 처리하게 한다
+        git("reset", "--soft", "HEAD~1")
+        log(f"[WARN] 자동 푸시 실패 — 워크플로우 커밋 단계로 위임: {push.stderr.strip()[:300]}")
+        return False
+    except Exception as e:
+        log(f"[WARN] 자동 커밋 중 예외: {type(e).__name__}: {e}")
+        return False
+
+
 if __name__ == "__main__":
     main()

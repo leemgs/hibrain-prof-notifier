@@ -17,6 +17,7 @@
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 from datetime import datetime, timedelta, timezone
@@ -379,6 +380,96 @@ def test_update_dashboard_data():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def test_weekly_summary_dashboard_hook():
+    print("\n── 9. 주간 요약 스크립트 대시보드 갱신 훅 (weekly_summary.update_dashboard) ──")
+    tmp = tempfile.mkdtemp(prefix="hibrain-weekly-test-")
+    real_file = weekly_summary.__file__
+    real_fetch = postings.fetch_all_issues
+    try:
+        os.makedirs(os.path.join(tmp, "data"), exist_ok=True)
+        os.makedirs(os.path.join(tmp, "docs"), exist_ok=True)
+        weekly_summary.__file__ = os.path.join(tmp, "weekly_summary.py")
+        issues = [{"number": 1, "title": "[Hibrain] 임용 공지 알리미 (최대 2개 링크, Self-hosted)",
+                   "body": SAMPLE_BODY, "created_at": "2026-12-27T02:00:00Z"}]
+
+        def _offline(*a, **k):
+            raise RuntimeError("offline")
+        postings.fetch_all_issues = _offline
+
+        data = weekly_summary.update_dashboard(issues, "leemgs/hibrain-prof-notifier", None)
+        store_path = os.path.join(tmp, "data", "postings.json")
+        out_path = os.path.join(tmp, "docs", "data.json")
+        check(os.path.exists(store_path) and os.path.exists(out_path), "Issue → data/postings.json · docs/data.json 생성")
+        check(data is not None and data["kpis"]["total_postings"] == 3,
+              f"KPI 반영: 전체 3건 (실제 {data['kpis']['total_postings'] if data else None})")
+        check(data is not None and data["kpis"]["industry_postings"] == 1,
+              "산학협력중점교수 1건 반영")
+
+        old_env = os.environ.pop("GITHUB_ACTIONS", None)
+        try:
+            check(weekly_summary.auto_commit_from_actions() is False, "로컬 실행(GITHUB_ACTIONS 아님)에서는 자동 커밋 안 함")
+        finally:
+            if old_env is not None:
+                os.environ["GITHUB_ACTIONS"] = old_env
+    finally:
+        weekly_summary.__file__ = real_file
+        postings.fetch_all_issues = real_fetch
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_auto_commit_in_actions_env():
+    print("\n── 10. GitHub Actions 환경 자동 커밋·푸시 (weekly_summary.auto_commit_from_actions) ──")
+    tmp = tempfile.mkdtemp(prefix="hibrain-git-test-")
+    real_file = weekly_summary.__file__
+    old_env = os.environ.get("GITHUB_ACTIONS")
+    try:
+        bare = os.path.join(tmp, "remote.git")
+        work = os.path.join(tmp, "work")
+        subprocess.run(["git", "init", "--bare", "-q", bare], check=True, capture_output=True)
+        subprocess.run(["git", "-C", bare, "symbolic-ref", "HEAD", "refs/heads/main"], check=True, capture_output=True)
+        subprocess.run(["git", "clone", "-q", bare, work], check=True, capture_output=True)
+        ident = ["-c", "user.name=Test", "-c", "user.email=test@example.com"]
+        for rel, content in [("data/university_hiring_status.json", '{"v":1}'),
+                             ("data/postings.json", '{"postings":[]}'),
+                             ("docs/data.json", '{"kpis":{}}')]:
+            fp = os.path.join(work, rel)
+            os.makedirs(os.path.dirname(fp), exist_ok=True)
+            with open(fp, "w", encoding="utf-8") as f:
+                f.write(content + "\n")
+        subprocess.run(["git", "-C", work, "add", "-A"], check=True)
+        subprocess.run(["git", "-C", work, *ident, "commit", "-q", "-m", "init"], check=True, capture_output=True)
+        subprocess.run(["git", "-C", work, "push", "-q", "origin", "main"], check=True, capture_output=True)
+
+        # 세 파일이 모두 바뀐 상황을 만든다
+        for rel in ["data/university_hiring_status.json", "data/postings.json", "docs/data.json"]:
+            with open(os.path.join(work, rel), "a", encoding="utf-8") as f:
+                f.write("// updated\n")
+
+        weekly_summary.__file__ = os.path.join(work, "weekly_summary.py")
+        os.environ["GITHUB_ACTIONS"] = "true"
+        ok = weekly_summary.auto_commit_from_actions()
+        check(ok is True, "GITHUB_ACTIONS=true → 자동 커밋·푸시 성공")
+
+        log_out = subprocess.run(["git", "--git-dir", bare, "log", "-1", "--name-only", "--format=%s"],
+                                 capture_output=True, text=True).stdout
+        check("Update weekly hiring status and dashboard" in log_out, "커밋 메시지 기록")
+        for rel in ["data/university_hiring_status.json", "data/postings.json", "docs/data.json"]:
+            check(rel in log_out, f"원격 저장소 커밋에 {rel} 포함")
+        status = subprocess.run(["git", "-C", work, "status", "--porcelain"], capture_output=True, text=True).stdout.strip()
+        check(status == "", f"커밋 후 작업 트리 깨끗 (실제 {status!r})")
+        # 워크플로우의 기존 커밋 단계처럼 다시 add 해도 변동이 없어야 한다
+        subprocess.run(["git", "-C", work, "add", "data/university_hiring_status.json"], check=True)
+        diff_rc = subprocess.run(["git", "-C", work, "diff", "--cached", "--quiet"], capture_output=True).returncode
+        check(diff_rc == 0, "이어지는 워크플로우 커밋 단계는 '변경 없음'으로 자연히 건너뜀")
+    finally:
+        weekly_summary.__file__ = real_file
+        if old_env is None:
+            os.environ.pop("GITHUB_ACTIONS", None)
+        else:
+            os.environ["GITHUB_ACTIONS"] = old_env
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main_runner() -> int:
     test_track_classification()
     test_scoring_and_fit()
@@ -388,6 +479,8 @@ def main_runner() -> int:
     test_dashboard_data()
     test_email_render()
     test_update_dashboard_data()
+    test_weekly_summary_dashboard_hook()
+    test_auto_commit_in_actions_env()
     print()
     if FAILURES:
         print(f"❌ {len(FAILURES)}/{CHECKS}개 검증 실패:")

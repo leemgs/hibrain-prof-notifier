@@ -109,7 +109,7 @@ sequenceDiagram
 * 🏷 **공고 제목·모집기간을 이메일에 함께 표시**
 * 🎯 **56세 희망퇴직 박사 관점 적합도 분류·점수화** — 모든 공고 제목을 투명한 키워드 규칙으로 트랙 분류(산학·실무 / 비전임·초빙 / 연구·강의 / 일반 전임 / 연구원 / 판별 불가)하고 0~100점 적합도 점수와 매칭 사유 태그를 계산 (`classifier.py`)
 * 🏆 **이메일 우선 정렬·하이라이트** — `산학협력`·`비전임`·`초빙교수`·`겸임`·`특임`·`객원`·`연구교수`·`강의전담`·`교육중점`·`실무`·`현장`·`센터장`·`단장` 등 56세 박사가 응시하기 좋은 공고를 **대학 카드·공고 행 모두에서 맨 위로 우선 정렬**하고, 상단 요약 배너에 **"이 중 56세 박사 적합 N건(산학·비전임)"** 한 줄을 표시. 해당 공고에는 강조 테두리 + 배지(`🎯 산학·비전임 추천` / `⭐ 56세 박사 적합` / `🔹 연구·강의 트랙`)와 매칭 사유 태그·적합도 점수를 붙임. 일반 전임(정년트랙)은 `일반 전임 · 경쟁 높음`으로 구분해 비교군으로 남김
-* 📊 **56세 박사 적합도 대시보드 (GitHub Pages)** — KPI 카드 · 트랙별 분포 · 마감 일정 분포 · 상위 대학 · 적합도 분포 · 전공 키워드 히트 차트 + 인터랙티브 필터/검색/추천 공고 카드. 새 공고를 수집할 때마다 `docs/data.json`이 자동 갱신됨 → <https://leemgs.github.io/hibrain-prof-notifier/>
+* 📊 **56세 박사 적합도 대시보드 (GitHub Pages)** — KPI 카드 · 트랙별 분포 · 마감 일정 분포 · 상위 대학 · 적합도 분포 · 전공 키워드 히트 차트 + 인터랙티브 필터/검색/추천 공고 카드. 새 공고 수집 시 `main.py`가, 매주 토요일에는 주간 워크플로우가 `docs/data.json`을 자동 갱신 → <https://leemgs.github.io/hibrain-prof-notifier/>
 * 📡 **m.hibrain.net 모바일 페이지 기반 안정적 크롤링**
 * 🛡 **403 방지를 위한 브라우저 UA·헤더·세션 자동 설정**
 * 📅 **모집 기간 자동 추출**
@@ -369,7 +369,9 @@ https://github.com/leemgs/hibrain-prof-notifier/
 
 ### 1) 일일 알림 — `.github/workflows/hibrain-notifier.yml`
 
-매일 KST 08:00(UTC 23:00)에 실행되어 신규 공지를 감지하고 이메일·Issue를 발송한 뒤, **`data/postings.json`·`docs/data.json`을 자동 커밋·푸시**합니다.
+매일 KST 08:00(UTC 23:00)에 실행되어 신규 공지를 감지하고 이메일·Issue를 발송합니다. `main.py`는 발송 직전에 `data/postings.json`(공고 아카이브)과 `docs/data.json`(대시보드 데이터)도 갱신해 두지만, 이 워크플로우는 현재 `permissions: contents: read` 이므로 저장소에는 커밋하지 않습니다(커밋은 아래 주간 워크플로우가 담당).
+
+> 💡 일일 실행에서도 바로 커밋하고 싶다면(선택): `permissions`를 `contents: write`로 바꾸고 `python main.py` 뒤에 `data/postings.json`·`docs/data.json`을 `git add` → `git commit` → `git pull --rebase` → `git push` 하는 단계를 추가하면 됩니다. (`workflows` 권한이 있는 계정으로 적용)
 
 ```yaml
 name: Hibrain 교수 임용 소식 알리미
@@ -381,8 +383,8 @@ on:
   workflow_dispatch:  # 수동 실행용
 
 permissions:
-  contents: write    # 대시보드 데이터 커밋/푸시
-  issues: write      # Issue 생성 권한
+  contents: read
+  issues: write       # Issue 생성 권한
 
 jobs:
   check-hibrain:
@@ -397,23 +399,13 @@ jobs:
         env:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Commit dashboard data
-        if: always()                 # 이메일 발송이 실패해도 수집분은 대시보드에 반영
-        run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          git add data/postings.json docs/data.json
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "chore: Update dashboard data [skip ci]"
-          git pull --rebase --autostash origin main
-          git push origin main
 ```
 
 > ⚠️ 필요한 시크릿: `GMAIL_APP_PASSWORD`(Gmail 앱 비밀번호). `GITHUB_TOKEN`은 Actions가 자동 제공합니다.
 
 ### 2) 주간 요약 — `.github/workflows/weekly-summary.yml`
 
-매주 토요일 KST 09:00(UTC 00:00)에 실행되어 직전 월~금 알림을 집계하고 `data/university_hiring_status.json`을 자동 커밋·푸시합니다. 이때 `build_dashboard.py --sync-issues`로 알림 Issue 이력을 `data/postings.json`에 동기화하고 `docs/data.json`도 함께 갱신합니다. (자세한 내용은 아래 **「주간 채용 공지 현황 요약 및 자동 커밋」** 섹션 참조)
+매주 토요일 KST 09:00(UTC 00:00)에 실행되어 직전 월~금 알림을 집계하고 `data/university_hiring_status.json`을 자동 커밋·푸시합니다. 이때 `weekly_summary.py`가 **알림 Issue 이력 전체를 `data/postings.json`으로 동기화하고 `docs/data.json`을 다시 만든 뒤 세 파일을 함께 커밋·푸시**합니다(GitHub Actions 환경에서만 자동 커밋, 로컬 수동 실행은 파일만 갱신). (자세한 내용은 아래 **「주간 채용 공지 현황 요약 및 자동 커밋」** 섹션 참조)
 
 ---
 
@@ -544,6 +536,7 @@ GitHub Actions는 60일 동안 저장소에 커밋 등 코드 변화가 전혀 �
 2. **주간 자동 커밋 워크플로우 (`.github/workflows/weekly-summary.yml`)**:
    * 매주 토요일 오전 9시(KST)에 동작하여 위 요약 스크립트를 수행합니다.
    * `data/university_hiring_status.json` 파일에 변경이 생기면 자동으로 커밋 및 푸시하여 저장소를 활성화된 상태로 유지합니다.
+   * 같은 실행에서 `weekly_summary.py`가 알림 Issue 이력을 `data/postings.json`으로 동기화하고 `docs/data.json`(56세 박사 적합도 대시보드 데이터)을 다시 만든 뒤 세 파일을 함께 커밋·푸시합니다.
 
 ---
 
@@ -569,7 +562,8 @@ GitHub Actions는 60일 동안 저장소에 커밋 등 코드 변화가 전혀 �
 * `docs/data.json`: `build_dashboard.py`가 아카이브에서 계산한 KPI·차트·추천 공고 목록. 자동 생성 파일이며 직접 수정하지 않습니다.
 * 제목을 수집하지 못한 과거 공고(2026-06 이전)는 **판별 불가**로 전체 집계에만 포함하고 적합 비율 계산에서는 제외합니다(대시보드에 건수 표기).
 * D-Day·모집 상태는 `data.json`의 마감일을 기준으로 **페이지를 여는 시점(KST)** 에 다시 계산하므로 데이터 생성일이 지나도 최신 상태로 표시됩니다.
-* 새 공고를 수집하면 `.github/workflows/hibrain-notifier.yml`이 `data/postings.json`·`docs/data.json`을, 주간 워크플로우가 Issue 동기화와 함께 `docs/data.json`을 자동 커밋합니다.
+* 새 공고를 수집하면 `main.py`가 각 실행에서 `data/postings.json`·`docs/data.json`을 갱신하고(일일 알림 워크플로우는 현재 `contents: read`), 주간 워크플로우(`weekly-summary.yml` → `weekly_summary.py`)가 매주 토요일 Issue 이력 전체를 동기화해 `docs/data.json`을 커밋·푸시합니다. 수동으로도 갱신할 수 있습니다: `python build_dashboard.py --sync-issues`.
+* D-Day는 열람 시점에 다시 계산되므로 데이터가 며칠 지나도 "마감 임박" 표시는 정확합니다.
 
 ---
 
