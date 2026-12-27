@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T11:35:06+09:00",
+  "updated_at": "2026-12-27T11:49:04+09:00",
   "source": "hibrain-prof-notifier 알림 Issue 아카이브 + main.py 실시간 수집",
   "postings": [
     {
@@ -10,7 +10,8 @@
       "url": "https://m.hibrain.net/recruitment/recruits/3553284?pagekey=3553284&listType=RECOMM&pagesize=5&sortType=AD&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "25.12.09~25.12.19",
       "first_seen": "2025-12-10T09:45:11+09:00",
-      "last_seen": "2025-12-10T09:45:11+09:00"
+      "last_seen": "2025-12-10T09:45:11+09:00",
+      "issue": 11
     },
     {
       "id": "3553329",
@@ -49,7 +50,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3555530?pagekey=3555530&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "25.12.10~25.12.16",
       "first_seen": "2025-12-12T09:44:43+09:00",
-      "last_seen": "2025-12-12T09:44:43+09:00"
+      "last_seen": "2025-12-12T09:44:43+09:00",
+      "issue": 23
     },
     {
       "id": "3555575",
@@ -58,7 +60,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3555575?pagekey=3555575&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "25.12.12~25.12.17",
       "first_seen": "2025-12-12T09:44:43+09:00",
-      "last_seen": "2025-12-12T09:44:43+09:00"
+      "last_seen": "2025-12-12T09:44:43+09:00",
+      "issue": 23
     },
     {
       "id": "3555673",
@@ -97,7 +100,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3555905?pagekey=3555905&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "25.12.15~25.12.19",
       "first_seen": "2025-12-16T09:45:21+09:00",
-      "last_seen": "2025-12-16T09:45:21+09:00"
+      "last_seen": "2025-12-16T09:45:21+09:00",
+      "issue": 31
     },
     {
       "id": "3556166",
@@ -126,7 +130,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3556247?pagekey=3556247&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "25.12.16~26.01.09",
       "first_seen": "2025-12-17T20:15:20+09:00",
-      "last_seen": "2025-12-17T20:15:20+09:00"
+      "last_seen": "2025-12-17T20:15:20+09:00",
+      "issue": 34
     },
     {
       "id": "3556361",
@@ -135,7 +140,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3556361?pagekey=3556361&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "25.12.17~25.12.22",
       "first_seen": "2025-12-17T20:15:20+09:00",
-      "last_seen": "2025-12-17T20:15:20+09:00"
+      "last_seen": "2025-12-17T20:15:20+09:00",
+      "issue": 34
     },
     {
       "id": "3556364",
@@ -144,7 +150,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3556364?pagekey=3556364&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "25.12.17~25.12.22",
       "first_seen": "2025-12-17T20:15:20+09:00",
-      "last_seen": "2025-12-17T20:15:20+09:00"
+      "last_seen": "2025-12-17T20:15:20+09:00",
+      "issue": 34
     },
     {
       "id": "3556362",
@@ -153,7 +160,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3556362?pagekey=3556362&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "25.12.22~26.01.02",
       "first_seen": "2025-12-18T20:14:50+09:00",
-      "last_seen": "2025-12-18T20:14:50+09:00"
+      "last_seen": "2025-12-18T20:14:50+09:00",
+      "issue": 36
     },
     {
       "id": "3556370",
@@ -162,7 +170,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3556370?pagekey=3556370&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "25.12.15~25.12.26",
       "first_seen": "2025-12-18T20:14:50+09:00",
-      "last_seen": "2025-12-18T20:14:50+09:00"
+      "last_seen": "2025-12-18T20:14:50+09:00",
+      "issue": 36
     },
     {
       "id": "3556546",
@@ -171,7 +180,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3556546?pagekey=3556546&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "25.12.22~26.01.02",
       "first_seen": "2025-12-18T20:14:50+09:00",
-      "last_seen": "2025-12-18T20:14:50+09:00"
+      "last_seen": "2025-12-18T20:14:50+09:00",
+      "issue": 36
     },
     {
       "id": "3556444",
@@ -380,7 +390,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3559674?pagekey=3559674&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.01.09~내일마감",
       "first_seen": "2026-01-13T08:10:59+09:00",
-      "last_seen": "2026-01-13T08:10:59+09:00"
+      "last_seen": "2026-01-13T08:10:59+09:00",
+      "issue": 89
     },
     {
       "id": "3559884",
@@ -399,7 +410,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3560123?pagekey=3560123&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.01.14~26.01.19",
       "first_seen": "2026-01-14T20:14:30+09:00",
-      "last_seen": "2026-01-14T20:14:30+09:00"
+      "last_seen": "2026-01-14T20:14:30+09:00",
+      "issue": 92
     },
     {
       "id": "3560151",
@@ -448,7 +460,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3560638?pagekey=3560638&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.01.16~내일마감",
       "first_seen": "2026-01-19T08:13:06+09:00",
-      "last_seen": "2026-01-19T08:13:06+09:00"
+      "last_seen": "2026-01-19T08:13:06+09:00",
+      "issue": 100
     },
     {
       "id": "3561099",
@@ -597,7 +610,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3564006?pagekey=3564006&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.02.05~26.02.11",
       "first_seen": "2026-02-06T20:27:08+09:00",
-      "last_seen": "2026-02-06T20:27:08+09:00"
+      "last_seen": "2026-02-06T20:27:08+09:00",
+      "issue": 130
     },
     {
       "id": "3564271",
@@ -606,7 +620,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3564271?pagekey=3564271&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.02.05~26.02.12",
       "first_seen": "2026-02-06T20:27:08+09:00",
-      "last_seen": "2026-02-06T20:27:08+09:00"
+      "last_seen": "2026-02-06T20:27:08+09:00",
+      "issue": 130
     },
     {
       "id": "3564391",
@@ -635,7 +650,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3564767?pagekey=3564767&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.02.04~오늘마감",
       "first_seen": "2026-02-11T08:31:13+09:00",
-      "last_seen": "2026-02-11T08:31:13+09:00"
+      "last_seen": "2026-02-11T08:31:13+09:00",
+      "issue": 139
     },
     {
       "id": "3564816",
@@ -664,7 +680,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3565744?pagekey=3565744&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.02.13~26.02.25",
       "first_seen": "2026-02-20T08:36:32+09:00",
-      "last_seen": "2026-02-20T08:36:32+09:00"
+      "last_seen": "2026-02-20T08:36:32+09:00",
+      "issue": 153
     },
     {
       "id": "3565746",
@@ -673,7 +690,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3565746?pagekey=3565746&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.02.13~26.02.25",
       "first_seen": "2026-02-20T08:36:32+09:00",
-      "last_seen": "2026-02-20T08:36:32+09:00"
+      "last_seen": "2026-02-20T08:36:32+09:00",
+      "issue": 153
     },
     {
       "id": "3566413",
@@ -682,7 +700,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3566413?pagekey=3566413&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.02.22~26.02.27",
       "first_seen": "2026-02-24T08:38:38+09:00",
-      "last_seen": "2026-02-24T08:38:38+09:00"
+      "last_seen": "2026-02-24T08:38:38+09:00",
+      "issue": 154
     },
     {
       "id": "3566964",
@@ -691,7 +710,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3566964?pagekey=3566964&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.02.27~26.03.08",
       "first_seen": "2026-03-03T08:33:49+09:00",
-      "last_seen": "2026-03-03T08:33:49+09:00"
+      "last_seen": "2026-03-03T08:33:49+09:00",
+      "issue": 155
     },
     {
       "id": "3567964",
@@ -700,7 +720,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3567964?pagekey=3567964&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.03.04~26.03.11",
       "first_seen": "2026-03-06T08:55:09+09:00",
-      "last_seen": "2026-03-06T08:55:09+09:00"
+      "last_seen": "2026-03-06T08:55:09+09:00",
+      "issue": 156
     },
     {
       "id": "3568408",
@@ -719,7 +740,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3568463?pagekey=3568463&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.03.09~26.03.13",
       "first_seen": "2026-03-10T08:34:35+09:00",
-      "last_seen": "2026-03-10T08:34:35+09:00"
+      "last_seen": "2026-03-10T08:34:35+09:00",
+      "issue": 157
     },
     {
       "id": "3568944",
@@ -728,7 +750,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3568944?pagekey=3568944&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.03.11~26.03.18",
       "first_seen": "2026-03-12T08:32:57+09:00",
-      "last_seen": "2026-03-12T08:32:57+09:00"
+      "last_seen": "2026-03-12T08:32:57+09:00",
+      "issue": 159
     },
     {
       "id": "3569384",
@@ -737,7 +760,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3569384?pagekey=3569384&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "공고문참조",
       "first_seen": "2026-03-16T08:36:04+09:00",
-      "last_seen": "2026-03-16T08:36:04+09:00"
+      "last_seen": "2026-03-16T08:36:04+09:00",
+      "issue": 163
     },
     {
       "id": "3569386",
@@ -746,7 +770,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3569386?pagekey=3569386&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "공고문참조",
       "first_seen": "2026-03-16T08:36:04+09:00",
-      "last_seen": "2026-03-16T08:36:04+09:00"
+      "last_seen": "2026-03-16T08:36:04+09:00",
+      "issue": 163
     },
     {
       "id": "3569470",
@@ -755,7 +780,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3569470?pagekey=3569470&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.03.16~26.04.01",
       "first_seen": "2026-03-18T08:38:38+09:00",
-      "last_seen": "2026-03-18T08:38:38+09:00"
+      "last_seen": "2026-03-18T08:38:38+09:00",
+      "issue": 164
     },
     {
       "id": "3569636",
@@ -784,7 +810,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3570032?pagekey=3570032&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.03.20~26.04.01",
       "first_seen": "2026-03-19T08:35:53+09:00",
-      "last_seen": "2026-03-19T08:35:53+09:00"
+      "last_seen": "2026-03-19T08:35:53+09:00",
+      "issue": 165
     },
     {
       "id": "3569800",
@@ -813,7 +840,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3570870?pagekey=3570870&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.03.25~26.04.09",
       "first_seen": "2026-03-25T08:38:12+09:00",
-      "last_seen": "2026-03-25T08:38:12+09:00"
+      "last_seen": "2026-03-25T08:38:12+09:00",
+      "issue": 171
     },
     {
       "id": "3571017",
@@ -822,7 +850,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3571017?pagekey=3571017&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.03.25~26.04.09",
       "first_seen": "2026-03-25T08:38:12+09:00",
-      "last_seen": "2026-03-25T08:38:12+09:00"
+      "last_seen": "2026-03-25T08:38:12+09:00",
+      "issue": 171
     },
     {
       "id": "3571368",
@@ -851,7 +880,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3571893?pagekey=3571893&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.04.02~26.04.09",
       "first_seen": "2026-03-31T08:41:27+09:00",
-      "last_seen": "2026-03-31T08:41:27+09:00"
+      "last_seen": "2026-03-31T08:41:27+09:00",
+      "issue": 177
     },
     {
       "id": "3571868",
@@ -860,7 +890,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3571868?pagekey=3571868&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.03.30~26.04.10",
       "first_seen": "2026-04-01T08:40:20+09:00",
-      "last_seen": "2026-04-01T08:40:20+09:00"
+      "last_seen": "2026-04-01T08:40:20+09:00",
+      "issue": 178
     },
     {
       "id": "3571916",
@@ -869,7 +900,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3571916?pagekey=3571916&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.03.26~26.05.31",
       "first_seen": "2026-04-01T08:40:20+09:00",
-      "last_seen": "2026-04-01T08:40:20+09:00"
+      "last_seen": "2026-04-01T08:40:20+09:00",
+      "issue": 178
     },
     {
       "id": "3572426",
@@ -878,7 +910,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3572426?pagekey=3572426&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.04.01~내일마감",
       "first_seen": "2026-04-02T08:41:58+09:00",
-      "last_seen": "2026-04-02T08:41:58+09:00"
+      "last_seen": "2026-04-02T08:41:58+09:00",
+      "issue": 179
     },
     {
       "id": "3572453",
@@ -887,7 +920,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3572453?pagekey=3572453&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.04.01~26.04.14",
       "first_seen": "2026-04-03T08:41:21+09:00",
-      "last_seen": "2026-04-03T08:41:21+09:00"
+      "last_seen": "2026-04-03T08:41:21+09:00",
+      "issue": 180
     },
     {
       "id": "3572873",
@@ -906,7 +940,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3572899?pagekey=3572899&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.04.03~26.05.01",
       "first_seen": "2026-04-07T08:42:14+09:00",
-      "last_seen": "2026-04-07T08:42:14+09:00"
+      "last_seen": "2026-04-07T08:42:14+09:00",
+      "issue": 184
     },
     {
       "id": "3575540",
@@ -915,7 +950,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3575540?pagekey=3575540&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.04.06~26.04.15",
       "first_seen": "2026-04-08T08:43:42+09:00",
-      "last_seen": "2026-04-08T08:43:42+09:00"
+      "last_seen": "2026-04-08T08:43:42+09:00",
+      "issue": 185
     },
     {
       "id": "3575569",
@@ -934,7 +970,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3575798?pagekey=3575798&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.04.07~26.04.15",
       "first_seen": "2026-04-09T08:44:51+09:00",
-      "last_seen": "2026-04-09T08:44:51+09:00"
+      "last_seen": "2026-04-09T08:44:51+09:00",
+      "issue": 186
     },
     {
       "id": "3576004",
@@ -943,7 +980,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3576004?pagekey=3576004&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.04.08~26.04.22",
       "first_seen": "2026-04-10T08:42:28+09:00",
-      "last_seen": "2026-04-10T08:42:28+09:00"
+      "last_seen": "2026-04-10T08:42:28+09:00",
+      "issue": 187
     },
     {
       "id": "3576034",
@@ -952,7 +990,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3576034?pagekey=3576034&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.04.08~26.05.09",
       "first_seen": "2026-04-10T08:42:28+09:00",
-      "last_seen": "2026-04-10T08:42:28+09:00"
+      "last_seen": "2026-04-10T08:42:28+09:00",
+      "issue": 187
     },
     {
       "id": "3576273",
@@ -961,7 +1000,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3576273?pagekey=3576273&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.04.10~26.04.22",
       "first_seen": "2026-04-13T08:42:15+09:00",
-      "last_seen": "2026-04-13T08:42:15+09:00"
+      "last_seen": "2026-04-13T08:42:15+09:00",
+      "issue": 190
     },
     {
       "id": "3576554",
@@ -970,7 +1010,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3576554?pagekey=3576554&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.04.13~26.04.17",
       "first_seen": "2026-04-15T08:50:30+09:00",
-      "last_seen": "2026-04-15T08:50:30+09:00"
+      "last_seen": "2026-04-15T08:50:30+09:00",
+      "issue": 192
     },
     {
       "id": "3576594",
@@ -979,7 +1020,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3576594?pagekey=3576594&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.04.13~26.04.19",
       "first_seen": "2026-04-15T08:50:30+09:00",
-      "last_seen": "2026-04-15T08:50:30+09:00"
+      "last_seen": "2026-04-15T08:50:30+09:00",
+      "issue": 192
     },
     {
       "id": "3576655",
@@ -988,7 +1030,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3576655?pagekey=3576655&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.04.13~26.05.08",
       "first_seen": "2026-04-15T08:50:30+09:00",
-      "last_seen": "2026-04-15T08:50:30+09:00"
+      "last_seen": "2026-04-15T08:50:30+09:00",
+      "issue": 192
     },
     {
       "id": "3577078",
@@ -1007,7 +1050,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3578847?pagekey=3578847&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.04.28~26.05.31",
       "first_seen": "2026-04-29T08:59:16+09:00",
-      "last_seen": "2026-04-29T08:59:16+09:00"
+      "last_seen": "2026-04-29T08:59:16+09:00",
+      "issue": 200
     },
     {
       "id": "3578906",
@@ -1016,7 +1060,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3578906?pagekey=3578906&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.04.30~26.05.06",
       "first_seen": "2026-04-30T09:00:27+09:00",
-      "last_seen": "2026-04-30T09:00:27+09:00"
+      "last_seen": "2026-04-30T09:00:27+09:00",
+      "issue": 201
     },
     {
       "id": "3579835",
@@ -1035,7 +1080,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3580020?pagekey=3580020&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.05.07~26.05.14",
       "first_seen": "2026-05-08T08:58:31+09:00",
-      "last_seen": "2026-05-08T08:58:31+09:00"
+      "last_seen": "2026-05-08T08:58:31+09:00",
+      "issue": 202
     },
     {
       "id": "3584332",
@@ -1104,7 +1150,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3586555?pagekey=3586555&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.06.25~26.06.30",
       "first_seen": "2026-06-24T09:03:27+09:00",
-      "last_seen": "2026-06-24T09:03:27+09:00"
+      "last_seen": "2026-06-24T09:03:27+09:00",
+      "issue": 210
     },
     {
       "id": "3586885",
@@ -1113,7 +1160,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3586885?pagekey=3586885&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.06.25~26.06.30",
       "first_seen": "2026-06-24T09:03:27+09:00",
-      "last_seen": "2026-06-24T09:03:27+09:00"
+      "last_seen": "2026-06-24T09:03:27+09:00",
+      "issue": 210
     },
     {
       "id": "3587190",
@@ -1122,7 +1170,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3587190?pagekey=3587190&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.06.24~26.07.12",
       "first_seen": "2026-06-25T09:18:20+09:00",
-      "last_seen": "2026-06-25T09:18:20+09:00"
+      "last_seen": "2026-06-25T09:18:20+09:00",
+      "issue": 211
     },
     {
       "id": "3587287",
@@ -1141,7 +1190,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3587299?pagekey=3587299&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.06.25~26.07.02",
       "first_seen": "2026-06-26T09:15:32+09:00",
-      "last_seen": "2026-06-26T09:15:32+09:00"
+      "last_seen": "2026-06-26T09:15:32+09:00",
+      "issue": 212
     },
     {
       "id": "3587387",
@@ -1160,7 +1210,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3587255?pagekey=3587255&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.06.25~26.07.22",
       "first_seen": "2026-06-26T11:26:42+09:00",
-      "last_seen": "2026-06-26T11:26:42+09:00"
+      "last_seen": "2026-06-26T11:26:42+09:00",
+      "issue": 213
     },
     {
       "id": "3587537",
@@ -1189,7 +1240,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3587385?pagekey=3587385&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.06.29~26.07.03",
       "first_seen": "2026-06-29T09:13:32+09:00",
-      "last_seen": "2026-06-29T09:13:32+09:00"
+      "last_seen": "2026-06-29T09:13:32+09:00",
+      "issue": 216
     },
     {
       "id": "3587780",
@@ -1198,7 +1250,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3587780?pagekey=3587780&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.06.29~26.07.03",
       "first_seen": "2026-06-30T09:11:30+09:00",
-      "last_seen": "2026-06-30T09:11:30+09:00"
+      "last_seen": "2026-06-30T09:11:30+09:00",
+      "issue": 217
     },
     {
       "id": "3587944",
@@ -1207,7 +1260,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3587944?pagekey=3587944&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.07.01~26.07.08",
       "first_seen": "2026-07-01T09:13:23+09:00",
-      "last_seen": "2026-07-01T09:13:23+09:00"
+      "last_seen": "2026-07-01T09:13:23+09:00",
+      "issue": 218
     },
     {
       "id": "3588230",
@@ -1216,7 +1270,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3588230?pagekey=3588230&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.06.30~26.07.06",
       "first_seen": "2026-07-02T09:14:31+09:00",
-      "last_seen": "2026-07-02T09:14:31+09:00"
+      "last_seen": "2026-07-02T09:14:31+09:00",
+      "issue": 219
     },
     {
       "id": "3587297",
@@ -1235,7 +1290,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3588237?pagekey=3588237&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.06.29~26.07.09",
       "first_seen": "2026-07-03T09:12:03+09:00",
-      "last_seen": "2026-07-03T09:12:03+09:00"
+      "last_seen": "2026-07-03T09:12:03+09:00",
+      "issue": 220
     },
     {
       "id": "3588626",
@@ -1254,7 +1310,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3589183?pagekey=3589183&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.07.07~26.07.14",
       "first_seen": "2026-07-09T09:16:53+09:00",
-      "last_seen": "2026-07-09T09:16:53+09:00"
+      "last_seen": "2026-07-09T09:16:53+09:00",
+      "issue": 226
     },
     {
       "id": "3589188",
@@ -1263,7 +1320,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3589188?pagekey=3589188&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.07.07~26.07.14",
       "first_seen": "2026-07-09T09:16:53+09:00",
-      "last_seen": "2026-07-09T09:16:53+09:00"
+      "last_seen": "2026-07-09T09:16:53+09:00",
+      "issue": 226
     },
     {
       "id": "3589528",
@@ -1292,7 +1350,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3589868?pagekey=3589868&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.06.25~26.07.20",
       "first_seen": "2026-07-15T08:56:46+09:00",
-      "last_seen": "2026-07-15T08:56:46+09:00"
+      "last_seen": "2026-07-15T08:56:46+09:00",
+      "issue": 232
     },
     {
       "id": "3590123",
@@ -1301,7 +1360,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3590123?pagekey=3590123&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.06.25~26.07.20",
       "first_seen": "2026-07-15T08:56:46+09:00",
-      "last_seen": "2026-07-15T08:56:46+09:00"
+      "last_seen": "2026-07-15T08:56:46+09:00",
+      "issue": 232
     },
     {
       "id": "3590338",
@@ -1310,7 +1370,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3590338?pagekey=3590338&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.07.15~26.07.19",
       "first_seen": "2026-07-16T09:03:18+09:00",
-      "last_seen": "2026-07-16T09:03:18+09:00"
+      "last_seen": "2026-07-16T09:03:18+09:00",
+      "issue": 233
     },
     {
       "id": "3590572",
@@ -1349,7 +1410,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3591959?pagekey=3591959&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.07.24~26.08.03",
       "first_seen": "2026-07-29T09:02:13+09:00",
-      "last_seen": "2026-07-29T09:02:13+09:00"
+      "last_seen": "2026-07-29T09:02:13+09:00",
+      "issue": 241
     },
     {
       "id": "3591687",
@@ -1368,7 +1430,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3592111?pagekey=3592111&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.08.03~26.08.12",
       "first_seen": "2026-07-30T09:04:21+09:00",
-      "last_seen": "2026-07-30T09:04:21+09:00"
+      "last_seen": "2026-07-30T09:04:21+09:00",
+      "issue": 242
     },
     {
       "id": "3592333",
@@ -1387,7 +1450,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3592733?pagekey=3592733&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.08.03~26.08.07",
       "first_seen": "2026-08-04T09:12:13+09:00",
-      "last_seen": "2026-08-04T09:12:13+09:00"
+      "last_seen": "2026-08-04T09:12:13+09:00",
+      "issue": 246
     },
     {
       "id": "3593310",
@@ -1396,7 +1460,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3593310?pagekey=3593310&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "관련URL참조",
       "first_seen": "2026-08-07T10:42:36+09:00",
-      "last_seen": "2026-08-07T10:42:36+09:00"
+      "last_seen": "2026-08-07T10:42:36+09:00",
+      "issue": 249
     },
     {
       "id": "3593315",
@@ -1405,7 +1470,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3593315?pagekey=3593315&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "관련URL참조",
       "first_seen": "2026-08-07T10:42:36+09:00",
-      "last_seen": "2026-08-07T10:42:36+09:00"
+      "last_seen": "2026-08-07T10:42:36+09:00",
+      "issue": 249
     },
     {
       "id": "3593385",
@@ -1434,7 +1500,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3594483?pagekey=3594483&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.08.14~26.08.20",
       "first_seen": "2026-08-18T08:27:53+09:00",
-      "last_seen": "2026-08-18T08:27:53+09:00"
+      "last_seen": "2026-08-18T08:27:53+09:00",
+      "issue": 260
     },
     {
       "id": "3594905",
@@ -1443,7 +1510,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3594905?pagekey=3594905&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.08.19~26.08.23",
       "first_seen": "2026-08-20T08:27:25+09:00",
-      "last_seen": "2026-08-20T08:27:25+09:00"
+      "last_seen": "2026-08-20T08:27:25+09:00",
+      "issue": 261
     },
     {
       "id": "3596288",
@@ -1452,7 +1520,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3596288?pagekey=3596288&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.08.26~26.09.09",
       "first_seen": "2026-09-02T09:55:21+09:00",
-      "last_seen": "2026-09-02T09:55:21+09:00"
+      "last_seen": "2026-09-02T09:55:21+09:00",
+      "issue": 262
     },
     {
       "id": "3596647",
@@ -1521,7 +1590,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3598868?pagekey=3598868&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.09.18~26.09.30",
       "first_seen": "2026-09-22T10:31:45+09:00",
-      "last_seen": "2026-09-22T10:31:45+09:00"
+      "last_seen": "2026-09-22T10:31:45+09:00",
+      "issue": 281
     },
     {
       "id": "3600109",
@@ -1530,7 +1600,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3600109?pagekey=3600109&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.09.30~26.10.07",
       "first_seen": "2026-10-01T10:55:35+09:00",
-      "last_seen": "2026-10-01T10:55:35+09:00"
+      "last_seen": "2026-10-01T10:55:35+09:00",
+      "issue": 290
     },
     {
       "id": "3600111",
@@ -1539,7 +1610,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3600111?pagekey=3600111&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.09.30~26.10.07",
       "first_seen": "2026-10-01T10:55:35+09:00",
-      "last_seen": "2026-10-01T10:55:35+09:00"
+      "last_seen": "2026-10-01T10:55:35+09:00",
+      "issue": 290
     },
     {
       "id": "3600299",
@@ -1548,7 +1620,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3600299?pagekey=3600299&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.10.01~26.10.12",
       "first_seen": "2026-10-02T11:05:01+09:00",
-      "last_seen": "2026-10-02T11:05:01+09:00"
+      "last_seen": "2026-10-02T11:05:01+09:00",
+      "issue": 291
     },
     {
       "id": "3600636",
@@ -1567,7 +1640,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3600772?pagekey=3600772&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.10.06~26.10.15",
       "first_seen": "2026-10-08T11:36:55+09:00",
-      "last_seen": "2026-10-08T11:36:55+09:00"
+      "last_seen": "2026-10-08T11:36:55+09:00",
+      "issue": 297
     },
     {
       "id": "3601681",
@@ -1586,7 +1660,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3602000?pagekey=3602000&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.10.15~26.10.19",
       "first_seen": "2026-10-16T10:04:50+09:00",
-      "last_seen": "2026-10-16T10:04:50+09:00"
+      "last_seen": "2026-10-16T10:04:50+09:00",
+      "issue": 305
     },
     {
       "id": "3602646",
@@ -1635,7 +1710,8 @@
       "url": "https://m.hibrain.net/recruitment/recruits/3601376?pagekey=3601376&listType=RECOMM&pagesize=5&sortType=AD&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.10.17~오늘마감",
       "first_seen": "2026-10-26T10:04:08+09:00",
-      "last_seen": "2026-10-26T10:04:08+09:00"
+      "last_seen": "2026-10-26T10:04:08+09:00",
+      "issue": 316
     },
     {
       "id": "3601482",
@@ -1704,7 +1780,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3603488?pagekey=3603488&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "채용시까지",
       "first_seen": "2026-10-28T11:05:10+09:00",
-      "last_seen": "2026-10-28T11:05:10+09:00"
+      "last_seen": "2026-10-28T11:05:10+09:00",
+      "issue": 318
     },
     {
       "id": "3603731",
@@ -1723,7 +1800,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3603321?pagekey=3603321&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.10.27~26.11.04",
       "first_seen": "2026-10-29T11:14:42+09:00",
-      "last_seen": "2026-10-29T11:14:42+09:00"
+      "last_seen": "2026-10-29T11:14:42+09:00",
+      "issue": 319
     },
     {
       "id": "3603703",
@@ -1732,7 +1810,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3603703?pagekey=3603703&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.10.28~26.11.11",
       "first_seen": "2026-10-29T11:14:42+09:00",
-      "last_seen": "2026-10-29T11:14:42+09:00"
+      "last_seen": "2026-10-29T11:14:42+09:00",
+      "issue": 319
     },
     {
       "id": "3603801",
@@ -1771,7 +1850,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3604478?pagekey=3604478&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.11.02~26.11.11",
       "first_seen": "2026-11-04T11:57:41+09:00",
-      "last_seen": "2026-11-04T11:57:41+09:00"
+      "last_seen": "2026-11-04T11:57:41+09:00",
+      "issue": 325
     },
     {
       "id": "3604676",
@@ -1800,7 +1880,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3605881?pagekey=3605881&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.11.11~26.12.04",
       "first_seen": "2026-11-13T12:19:15+09:00",
-      "last_seen": "2026-11-13T12:19:15+09:00"
+      "last_seen": "2026-11-13T12:19:15+09:00",
+      "issue": 334
     },
     {
       "id": "3606176",
@@ -1809,7 +1890,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3606176?pagekey=3606176&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.11.16~26.11.20",
       "first_seen": "2026-11-17T13:59:49+09:00",
-      "last_seen": "2026-11-17T13:59:49+09:00"
+      "last_seen": "2026-11-17T13:59:49+09:00",
+      "issue": 338
     },
     {
       "id": "3606764",
@@ -1838,7 +1920,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3607088?pagekey=3607088&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.11.30~26.12.09",
       "first_seen": "2026-11-27T13:53:05+09:00",
-      "last_seen": "2026-11-27T13:53:05+09:00"
+      "last_seen": "2026-11-27T13:53:05+09:00",
+      "issue": 348
     },
     {
       "id": "3607450",
@@ -1847,7 +1930,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3607450?pagekey=3607450&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.11.27~26.12.10",
       "first_seen": "2026-11-27T13:53:05+09:00",
-      "last_seen": "2026-11-27T13:53:05+09:00"
+      "last_seen": "2026-11-27T13:53:05+09:00",
+      "issue": 348
     },
     {
       "id": "3607482",
@@ -1876,7 +1960,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3607750?pagekey=3607750&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.11.30~26.12.18",
       "first_seen": "2026-11-30T13:03:16+09:00",
-      "last_seen": "2026-11-30T13:03:16+09:00"
+      "last_seen": "2026-11-30T13:03:16+09:00",
+      "issue": 351
     },
     {
       "id": "3607752",
@@ -1885,7 +1970,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3607752?pagekey=3607752&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.11.30~26.12.07",
       "first_seen": "2026-11-30T13:03:16+09:00",
-      "last_seen": "2026-11-30T13:03:16+09:00"
+      "last_seen": "2026-11-30T13:03:16+09:00",
+      "issue": 351
     },
     {
       "id": "3607873",
@@ -1934,7 +2020,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3609235?pagekey=3609235&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.12.09~26.12.14",
       "first_seen": "2026-12-09T16:33:13+09:00",
-      "last_seen": "2026-12-09T16:33:13+09:00"
+      "last_seen": "2026-12-09T16:33:13+09:00",
+      "issue": 363
     },
     {
       "id": "3609299",
@@ -1973,7 +2060,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3610247?pagekey=3610247&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.12.16~오늘마감",
       "first_seen": "2026-12-17T12:07:23+09:00",
-      "last_seen": "2026-12-17T12:07:23+09:00"
+      "last_seen": "2026-12-17T12:07:23+09:00",
+      "issue": 371
     },
     {
       "id": "3610289",
@@ -2002,7 +2090,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3610264?pagekey=3610264&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.12.18~내일마감",
       "first_seen": "2026-12-21T10:56:25+09:00",
-      "last_seen": "2026-12-21T10:56:25+09:00"
+      "last_seen": "2026-12-21T10:56:25+09:00",
+      "issue": 375
     },
     {
       "id": "3610496",
@@ -2011,7 +2100,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3610496?pagekey=3610496&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.12.21~26.12.28",
       "first_seen": "2026-12-22T12:44:32+09:00",
-      "last_seen": "2026-12-22T12:44:32+09:00"
+      "last_seen": "2026-12-22T12:44:32+09:00",
+      "issue": 376
     },
     {
       "id": "3610510",
@@ -2020,7 +2110,8 @@
       "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3610510?pagekey=3610510&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.12.21~27.01.10",
       "first_seen": "2026-12-23T12:12:02+09:00",
-      "last_seen": "2026-12-23T12:12:02+09:00"
+      "last_seen": "2026-12-23T12:12:02+09:00",
+      "issue": 377
     },
     {
       "id": "3611123",
