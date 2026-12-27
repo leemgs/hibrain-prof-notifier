@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>하이브레인 임용 알리미 · 56세 박사 적합도 대시보드</title>
+  <meta name="description" content="하이브레인 교수 임용 공고 실제 수집 데이터로 56세 희망퇴직 박사(공학·AI/SW/시스템) 관점의 적합 공고를 분석하는 대시보드">
+  <meta name="theme-color" content="#1e3a8a">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="vendor/chart.umd.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow">HIBRAIN · 교수 임용 알리미</p>
+          <h1>56세 박사 적합도 대시보드</h1>
+          <p class="hero-sub">56세 희망퇴직 박사(공학·AI/SW/시스템 연구 경력)가 실제 응시·합격·조인하기 좋은 공고를 실제 수집 데이터만으로 분류·점수화합니다. 산학·비전임을 최우선으로, 일반 전임(정년트랙)은 비교군으로 숨기지 않고 함께 보여 줍니다.</p>
+        </div>
+        <nav class="hero-links" aria-label="바로가기">
+          <a href="https://github.com/leemgs/hibrain-prof-notifier" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
+          <a href="#postings-section">추천 공고</a>
+          <a href="#rules">적합 기준</a>
+        </nav>
+      </div>
+      <p class="hero-meta" id="hero-meta">데이터를 불러오는 중…</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="kpis" id="kpis" aria-label="핵심 지표"></section>
+
+    <div class="section-title">
+      <h2>📊 한눈에 보는 수집 현황</h2>
+      <p>차트는 오늘(KST) 기준 D-Day로 다시 계산됩니다 · 막대를 누르면 세부 수치가 보입니다</p>
+    </div>
+
+    <section class="charts-grid" aria-label="시각화">
+      <article class="card chart-card">
+        <header>
+          <h3>① 트랙별 분포</h3>
+          <p>산학·실무 / 비전임·초빙 / 연구·강의 vs 일반 전임(경쟁 높음)</p>
+        </header>
+        <div class="chart-box"><canvas id="chart-tracks" role="img" aria-label="트랙별 공고 수 도넛 차트"></canvas></div>
+      </article>
+
+      <article class="card chart-card">
+        <header>
+          <h3>② 마감 일정 분포</h3>
+          <p>오늘 기준 D-Day 구간별 공고 수 (적합 / 그 외)</p>
+        </header>
+        <div class="chart-box"><canvas id="chart-deadline" role="img" aria-label="마감 일정 분포 막대 차트"></canvas></div>
+      </article>
+
+      <article class="card chart-card">
+        <header>
+          <h3>③ 상위 대학 · 공고 유형</h3>
+          <p>수집 공고가 많은 대학 상위 12곳 (적합 / 그 외)</p>
+        </header>
+        <div class="chart-box tall"><canvas id="chart-universities" role="img" aria-label="상위 대학별 공고 수 가로 막대 차트"></canvas></div>
+      </article>
+
+      <article class="card chart-card">
+        <header>
+          <h3>④ 적합도 분포</h3>
+          <p>판별 가능한 공고의 적합도 점수 구간별 분포</p>
+        </header>
+        <div class="chart-box"><canvas id="chart-scores" role="img" aria-label="적합도 점수 분포 막대 차트"></canvas></div>
+      </article>
+
+      <article class="card chart-card span-2">
+        <header>
+          <h3>⑤ 전공 키워드 히트</h3>
+          <p>수집된 공고 제목에 등장한 전공/경력 시너지 키워드 (히트한 키워드만 표시)</p>
+        </header>
+        <div class="chart-box short"><canvas id="chart-synergy" role="img" aria-label="전공 키워드 히트 가로 막대 차트"></canvas></div>
+        <p class="chart-note">AI · 인공지능 · SW · 소프트웨어 · 컴퓨터 · 데이터 · 반도체 · 전자 · 정보통신 · 로봇 · 보안 · 빅데이터 · 임베디드 · 클라우드</p>
+      </article>
+    </section>
+
+    <div class="section-title" id="postings-section">
+      <h2>🎯 추천 공고 · 전체 공고</h2>
+      <p>원문은 하이브레인 링크로 연결됩니다 · 카드의 점수/배지에 마우스를 올리면 판정 사유가 보입니다</p>
+    </div>
+
+    <section class="filters" id="filters" aria-label="공고 필터">
+      <div class="search-box">
+        <input id="search" type="search" placeholder="대학명·공고 제목·키워드 검색 (예: 비전임, 컴퓨터, 성균관대)" aria-label="공고 검색" autocomplete="off">
+      </div>
+      <select id="track-filter" aria-label="트랙 선택"></select>
+      <select id="sort-filter" aria-label="정렬 기준">
+        <option value="reco">정렬: 추천순 (모집 중 · 적합도)</option>
+        <option value="score">정렬: 적합도 점수순</option>
+        <option value="deadline">정렬: 마감 임박순</option>
+        <option value="recent">정렬: 최신 수집순</option>
+      </select>
+      <div class="toggle-group" role="group" aria-label="빠른 필터">
+        <button type="button" class="toggle t-fit" data-toggle="fit" aria-pressed="false">🎯 56세 박사 적합만</button>
+        <button type="button" class="toggle t-priority" data-toggle="priority" aria-pressed="false">🤝 산학·비전임만</button>
+        <button type="button" class="toggle t-close" data-toggle="closing" aria-pressed="false">⏰ 마감 임박 D-7</button>
+        <button type="button" class="toggle" data-toggle="open" aria-pressed="false">🟢 지금 모집 중</button>
+      </div>
+      <div class="list-meta" id="list-meta"></div>
+    </section>
+
+    <section class="postings" id="postings" aria-live="polite"></section>
+    <div class="load-more-wrap">
+      <button type="button" class="btn" id="load-more" style="display:none">더 보기</button>
+    </div>
+
+    <div class="section-title">
+      <h2>📐 적합 기준 (투명 규칙)</h2>
+      <p>점수와 배지는 아래 공개 규칙만으로 계산됩니다</p>
+    </div>
+    <section class="card" id="rules">
+      <div class="rules-body" id="rules-body">
+        <p>적합 기준을 불러오는 중…</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap foot-row">
+      <div>
+        📦 <a href="https://github.com/leemgs/hibrain-prof-notifier" target="_blank" rel="noopener">leemgs/hibrain-prof-notifier</a>
+        · 🤖 GitHub Actions가 새 공고를 수집할 때마다 <code>data/postings.json</code>과 <code>docs/data.json</code>을 자동 갱신합니다.
+        <br><span id="foot-updated"></span>
+      </div>
+      <div>본 대시보드는 실제 수집 데이터만 사용합니다 · 가짜/샘플 수치 없음</div>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="wrap"><p>이 대시보드는 JavaScript가 필요합니다. 데이터 원본은 <a href="data.json">data.json</a>에서 볼 수 있습니다.</p></div>
+  </noscript>
+</body>
+</html>

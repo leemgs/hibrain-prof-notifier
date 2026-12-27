@@ -14,6 +14,10 @@ from bs4 import BeautifulSoup, Tag
 import random
 import time
 
+import classifier
+import postings
+import build_dashboard
+
 # ---------------------------------------------------------
 # 설정 로딩
 # ---------------------------------------------------------
@@ -365,31 +369,191 @@ def find_keyword_links_in_html(html: str, base_url: str, keyword: str, max_links
 # ---------------------------------------------------------
 
 REPO_URL = "https://github.com/leemgs/hibrain-prof-notifier/"
+DASHBOARD_URL = "https://leemgs.github.io/hibrain-prof-notifier/"
+
+# 이메일 배지/행 스타일 — classifier.analyze_posting() 의 level_key 기준
+_ROW_STYLES = {
+    # 최우선: 산학·실무 (기존 산학 강조 스타일을 계승)
+    "industry": {
+        "td": ("padding:12px 14px;vertical-align:top;background:#fffbeb;"
+               "border:1px solid #fcd34d;border-left:4px solid #f59e0b;border-radius:10px;"),
+        "link_color": "#b45309",
+        "link_bg": "background:#fef3c7;",
+        "index_bg": "#f59e0b",
+        "badge_bg": "#f59e0b", "badge_fg": "#ffffff",
+        "chip_bg": "#fde68a", "chip_fg": "#78350f",
+        "score_color": "#92400e",
+    },
+    # 적합: 비전임·초빙
+    "non_tenure": {
+        "td": ("padding:12px 14px;vertical-align:top;background:#ecfdf5;"
+               "border:1px solid #6ee7b7;border-left:4px solid #10b981;border-radius:10px;"),
+        "link_color": "#065f46",
+        "link_bg": "background:#d1fae5;",
+        "index_bg": "#059669",
+        "badge_bg": "#059669", "badge_fg": "#ffffff",
+        "chip_bg": "#a7f3d0", "chip_fg": "#065f46",
+        "score_color": "#047857",
+    },
+    # 차선: 연구·강의 교수직
+    "research_fit": {
+        "td": ("padding:10px 14px;vertical-align:top;background:#f0f9ff;"
+               "border:1px solid #bae6fd;border-left:4px solid #0ea5e9;border-radius:10px;"),
+        "link_color": "#0369a1",
+        "link_bg": "",
+        "index_bg": "#0ea5e9",
+        "badge_bg": "#e0f2fe", "badge_fg": "#075985",
+        "chip_bg": "#bae6fd", "chip_fg": "#075985",
+        "score_color": "#0369a1",
+    },
+}
+
+_PLAIN_TAG_BY_LEVEL = {
+    "industry": "🎯[산학·비전임 추천] ",
+    "non_tenure": "⭐[56세 박사 적합] ",
+    "research_fit": "🔹[연구·강의] ",
+}
+
+
+def _kst_now():
+    from datetime import datetime, timezone, timedelta
+    return datetime.now(timezone(timedelta(hours=9)))
+
+
+def _fit_banner_text(fit_total: int, priority_total: int) -> str:
+    """헤더 요약 배너 한 줄 — '이 중 56세 박사 적합 N건(산학·비전임)'."""
+    if fit_total <= 0:
+        return "이 중 56세 박사 적합 공고 없음 — 일반 전임·연구원 위주"
+    if priority_total == fit_total:
+        return f"이 중 56세 박사 적합 {fit_total}건(산학·비전임)"
+    if priority_total == 0:
+        return f"이 중 56세 박사 적합 {fit_total}건(연구·강의)"
+    return f"이 중 56세 박사 적합 {fit_total}건(산학·비전임 {priority_total}건 포함)"
+
+
+def _prepare_email_cards(matches: dict, today=None):
+    """matches 를 분류·점수화하고 '적합 공고가 맨 위'로 오도록 공고/대학 카드를 정렬한다.
+
+    반환: (cards, fit_total, priority_total)
+      cards: [{keyword, rows:[{url, period, title, order, cls}], fit_count, priority_count, best, orig}]
+    """
+    detected_at = _kst_now()
+    cards = []
+    for orig_idx, (kw, link_periods) in enumerate(matches.items()):
+        rows = []
+        for order, (u, period, title) in enumerate(link_periods):
+            cls = classifier.analyze_posting(
+                title or "", period, detected_at=detected_at, today=today
+            )
+            rows.append({"url": u, "period": period, "title": title or "",
+                         "order": order, "cls": cls})
+        # 공고 정렬: 적합 → 산학·비전임 → 점수 높은 순 → 원래 순서
+        rows.sort(key=lambda r: (
+            0 if r["cls"]["fit"] else 1,
+            0 if r["cls"]["priority"] else 1,
+            -r["cls"]["score"],
+            r["order"],
+        ))
+        fit_count = sum(1 for r in rows if r["cls"]["fit"])
+        priority_count = sum(1 for r in rows if r["cls"]["priority"])
+        best = max((r["cls"]["score"] for r in rows), default=0)
+        cards.append({
+            "keyword": kw, "rows": rows, "orig": orig_idx,
+            "fit_count": fit_count, "priority_count": priority_count, "best": best,
+        })
+    # 대학 카드 정렬: 우선 적합 보유 → 적합 보유 → 그 외(원래 순서)
+    cards.sort(key=lambda c: (
+        0 if c["priority_count"] else (1 if c["fit_count"] else 2),
+        -c["best"],
+        c["orig"],
+    ))
+    fit_total = sum(c["fit_count"] for c in cards)
+    priority_total = sum(c["priority_count"] for c in cards)
+    return cards, fit_total, priority_total
+
+
+def _row_badges_html(cls: dict) -> str:
+    """공고 행 상단의 배지 + 매칭 사유 태그 + 적합도 점수 HTML."""
+    level_key = cls["level_key"]
+    style = _ROW_STYLES.get(level_key)
+    chips = []
+    for tag in cls.get("tags", [])[:3]:
+        if style:
+            chips.append(
+                f'<span style="display:inline-block;background:{style["chip_bg"]};'
+                f'color:{style["chip_fg"]};font-size:11px;font-weight:700;'
+                f'padding:2px 8px;border-radius:8px;margin-right:4px;">{_esc(tag)}</span>'
+            )
+        else:
+            chips.append(
+                '<span style="display:inline-block;background:#e2e8f0;color:#475569;'
+                'font-size:11px;font-weight:700;padding:2px 8px;border-radius:8px;'
+                f'margin-right:4px;">{_esc(tag)}</span>'
+            )
+    for syn in cls.get("synergy", [])[:2]:
+        chips.append(
+            '<span style="display:inline-block;background:#e0f2fe;color:#075985;'
+            'font-size:11px;font-weight:700;padding:2px 8px;border-radius:8px;'
+            f'margin-right:4px;">⚡ {_esc(syn)}</span>'
+        )
+    if style:
+        badge = (
+            f'<span style="display:inline-block;background:{style["badge_bg"]};'
+            f'color:{style["badge_fg"]};font-size:11px;font-weight:800;padding:2px 9px;'
+            f'border-radius:20px;margin-right:6px;vertical-align:middle;white-space:nowrap;">'
+            f'{_esc(cls["badge"])}</span>'
+        )
+        score_html = (
+            f'<span style="color:{style["score_color"]};font-size:11px;font-weight:800;'
+            f'margin-left:2px;white-space:nowrap;">적합도 {cls["score"]}점</span>'
+        )
+    else:
+        badge = (
+            '<span style="display:inline-block;background:#f1f5f9;color:#64748b;'
+            'font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;'
+            'margin-right:6px;vertical-align:middle;white-space:nowrap;">'
+            f'{_esc(cls["badge"])}</span>'
+        )
+        score_html = ""
+    return (
+        '<div style="margin-bottom:7px;line-height:1.9;">'
+        f'{badge}{"".join(chips)}{score_html}'
+        '</div>'
+    )
 
 
 def build_email_body(matches: dict, ip: str | None = None):
     """matches 딕셔너리를 기반으로 평문(plain text) 이메일 본문을 생성한다."""
     if ip is None:
         ip = get_public_ip()
+
+    cards, fit_total, priority_total = _prepare_email_cards(matches)
+
     lines = []
     lines.append("[Hibrain 임용 알리미] 지정 키워드 신규 감지 결과\n")
-    lines.append(f"- 깃허브 액션 IP주소: {ip}\n")
-    for kw, link_periods in matches.items():
-        period_info = link_periods[0][1] if link_periods else "(모집기간 정보 없음)"
+    lines.append(f"- 깃허브 액션 IP주소: {ip}")
+    lines.append(f"- 🎯 {_fit_banner_text(fit_total, priority_total)} — 적합 공고를 맨 위로 우선 정렬\n")
+    for card in cards:
+        kw = card["keyword"]
+        rows = card["rows"]
+        period_info = rows[0]["period"] if rows else "(모집기간 정보 없음)"
         lines.append(f"■ 키워드: {kw} (모집기간: {period_info})")
 
-        if link_periods:
-            for i, (u, _period, title) in enumerate(link_periods, start=1):
+        if rows:
+            for i, row in enumerate(rows, start=1):
+                title = row["title"]
+                cls = row["cls"]
+                tag = _PLAIN_TAG_BY_LEVEL.get(cls["level_key"], "")
                 if title:
-                    ia_tag = "🤝[산학] " if is_industry_academic_posting(title) else ""
-                    lines.append(f"  - 관련 링크 {i}: {ia_tag}[{title}] {u}")
+                    lines.append(f"  - 관련 링크 {i}: {tag}[{title}] {row['url']}")
                 else:
-                    lines.append(f"  - 관련 링크 {i}: {u}")
+                    lines.append(f"  - 관련 링크 {i}: {tag}{row['url']}")
         else:
             lines.append("  - (교수 임용 공고 링크 없음)")
         lines.append("")
 
     lines.append("-----")
+    lines.append(f"📊 56세 박사 적합도 대시보드: {DASHBOARD_URL}")
     lines.append("GitHub Repo Address:")
     lines.append(REPO_URL)
 
@@ -410,74 +574,71 @@ def _esc(text: str) -> str:
 def build_email_html(matches: dict, ip: str | None = None):
     """matches 딕셔너리를 기반으로 가독성 높은 HTML 이메일 본문을 생성한다.
 
-    이메일 클라이언트(Gmail 등) 호환성을 위해 모든 스타일은 인라인으로 작성한다.
+    * 56세 희망퇴직 박사가 응시하기 좋은 공고(산학·비전임·연구/강의)를
+      대학 카드와 공고 행 모두에서 맨 위로 우선 정렬한다.
+    * 해당 공고에는 강조 테두리 + 배지(🎯 산학·비전임 추천 / ⭐ 56세 박사 적합 /
+      🔹 연구·강의 트랙)와 매칭 사유 태그·적합도 점수를 붙인다.
+    * 이메일 클라이언트(Gmail 등) 호환성을 위해 모든 스타일은 인라인으로 작성한다.
     """
     if ip is None:
         ip = get_public_ip()
 
-    total_kw = len(matches)
-    total_links = sum(len(v) for v in matches.values())
+    cards_data, fit_total, priority_total = _prepare_email_cards(matches)
+    total_kw = len(cards_data)
+    total_links = sum(len(c["rows"]) for c in cards_data)
 
-    # 카드 색상 팔레트 (키워드별로 순환)
+    # 카드 색상 팔레트 (대학별로 순환)
     accents = ["#2563eb", "#0891b2", "#7c3aed", "#db2777", "#ea580c", "#16a34a"]
 
     cards = []
-    for idx, (kw, link_periods) in enumerate(matches.items()):
+    for idx, card in enumerate(cards_data):
+        kw = card["keyword"]
+        rows = card["rows"]
         accent = accents[idx % len(accents)]
-        count = len(link_periods)
+        count = len(rows)
 
         link_rows = []
-        ia_count = 0  # 이 카드의 산학 교수 공고 건수
-        if link_periods:
-            for i, (u, period, title) in enumerate(link_periods, start=1):
+        if rows:
+            for i, row in enumerate(rows, start=1):
+                u = row["url"]
+                period = row["period"]
+                title = row["title"]
+                cls = row["cls"]
+                style = _ROW_STYLES.get(cls["level_key"])
+
                 title_html = _esc(title) if title else "공고 바로가기"
+                badge_html = _row_badges_html(cls)
                 period_html = (
                     f'<span style="color:#64748b;font-size:12px;margin-left:32px;">🗓 {_esc(period)}</span>'
                     if period and period != "(모집기간 정보 없음)" else ""
                 )
 
-                is_ia = is_industry_academic_posting(title or "")
-                if is_ia:
-                    ia_count += 1
-                    # 산학 교수 공고: 따뜻한 앰버 톤 배경으로 강조
-                    link_color = "#b45309"            # amber-700
-                    index_bg = "#f59e0b"              # amber-500 (번호 배지)
-                    td_style = (
-                        "padding:12px 14px;vertical-align:top;"
-                        "background:#fffbeb;border:1px solid #fcd34d;"
-                        "border-left:4px solid #f59e0b;border-radius:10px;"
+                if style:
+                    td_style = style["td"]
+                    link_style = (
+                        f'color:{style["link_color"]};text-decoration:none;font-size:15px;'
+                        'word-break:break-word;font-weight:800;'
+                        f'{style["link_bg"]}padding:1px 4px;border-radius:4px;'
+                        'box-decoration-break:clone;-webkit-box-decoration-break:clone;'
                     )
-                    # 제목에 형광펜 효과 + '산학' 배지
-                    title_block = (
-                        '<span style="display:inline-block;background:#f59e0b;color:#ffffff;'
-                        'font-size:11px;font-weight:800;padding:2px 9px;border-radius:20px;'
-                        'margin-right:8px;vertical-align:middle;white-space:nowrap;">🤝 산학</span>'
-                        f'<a href="{_esc(u)}" target="_blank" '
-                        f'style="color:{link_color};text-decoration:none;font-size:15px;'
-                        'word-break:break-word;font-weight:800;background:#fef3c7;'
-                        'padding:1px 4px;border-radius:4px;box-decoration-break:clone;'
-                        '-webkit-box-decoration-break:clone;">'
-                        f'{title_html} →</a>'
-                    )
+                    index_bg = style["index_bg"]
                 else:
-                    link_color = accent
-                    index_bg = accent
                     td_style = "padding:8px 0;vertical-align:top;"
-                    title_block = (
-                        f'<a href="{_esc(u)}" target="_blank" '
-                        f'style="color:{link_color};text-decoration:none;font-size:15px;'
-                        'word-break:break-word;font-weight:700;">'
-                        f'{title_html} →</a>'
+                    link_style = (
+                        f"color:{accent};text-decoration:none;font-size:15px;"
+                        "word-break:break-word;font-weight:700;"
                     )
+                    index_bg = accent
 
                 link_rows.append(
                     f'''
                     <tr>
                       <td style="{td_style}">
+                        {badge_html}
                         <span style="display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;
                                      background:{index_bg};color:#ffffff;border-radius:11px;font-size:12px;font-weight:700;
-                                     margin-right:10px;">{i}</span>
-                        {title_block}
+                                     margin-right:10px;vertical-align:middle;">{i}</span>
+                        <a href="{_esc(u)}" target="_blank" style="{link_style}">{title_html} →</a>
                         {period_html}
                         <div style="color:#94a3b8;font-size:11px;margin:3px 0 0 32px;word-break:break-all;">{_esc(u)}</div>
                       </td>
@@ -489,10 +650,10 @@ def build_email_html(matches: dict, ip: str | None = None):
                 '<tr><td style="padding:6px 0;color:#94a3b8;font-size:14px;">교수 임용 공고 링크 없음</td></tr>'
             )
 
-        ia_badge = (
+        fit_badge = (
             '<span style="display:inline-block;background:#f59e0b;color:#ffffff;font-size:12px;font-weight:700;'
-            f'padding:5px 12px;border-radius:20px;margin-right:6px;">🤝 산학 {ia_count}건</span>'
-            if ia_count else ""
+            f'padding:5px 12px;border-radius:20px;margin-right:6px;">🎯 56세 박사 적합 {card["fit_count"]}건</span>'
+            if card["fit_count"] else ""
         )
 
         cards.append(
@@ -506,7 +667,7 @@ def build_email_html(matches: dict, ip: str | None = None):
                     <tr>
                       <td style="font-size:18px;font-weight:800;color:#0f172a;">🎓 {_esc(kw)}</td>
                       <td align="right" style="white-space:nowrap;">
-                        {ia_badge}<span style="display:inline-block;background:#f1f5f9;color:#475569;font-size:12px;font-weight:600;
+                        {fit_badge}<span style="display:inline-block;background:#f1f5f9;color:#475569;font-size:12px;font-weight:600;
                                      padding:5px 12px;border-radius:20px;">교수 임용 공고 {count}건</span>
                       </td>
                     </tr>
@@ -517,6 +678,20 @@ def build_email_html(matches: dict, ip: str | None = None):
                 </td>
               </tr>
             </table>'''
+        )
+
+    banner_text = _fit_banner_text(fit_total, priority_total)
+    if fit_total > 0:
+        banner_html = (
+            '<div style="display:inline-block;margin-top:14px;background:#fef3c7;color:#92400e;'
+            'font-size:13.5px;font-weight:800;padding:9px 14px;border-radius:10px;">'
+            f'🎯 {_esc(banner_text)}</div>'
+        )
+    else:
+        banner_html = (
+            '<div style="display:inline-block;margin-top:14px;background:#e2e8f0;color:#475569;'
+            'font-size:13.5px;font-weight:800;padding:9px 14px;border-radius:10px;">'
+            f'🎯 {_esc(banner_text)}</div>'
         )
 
     html = f'''<!DOCTYPE html>
@@ -539,6 +714,11 @@ def build_email_html(matches: dict, ip: str | None = None):
               <div style="color:#dbeafe;font-size:14px;margin-top:8px;">
                 대학교 <b style="color:#ffffff;">{total_kw}</b>곳 · 교수 임용 공고 <b style="color:#ffffff;">{total_links}</b>건이 새로 감지되었습니다.
               </div>
+              {banner_html}
+              <div style="color:#dbeafe;font-size:12px;margin-top:8px;">
+                🎯 표시·⭐ 표시 공고를 카드 맨 위로 우선 정렬했습니다 ·
+                <a href="{DASHBOARD_URL}" target="_blank" style="color:#ffffff;text-decoration:underline;">대시보드에서 전체 보기</a>
+              </div>
             </td>
           </tr>
 
@@ -554,6 +734,16 @@ def build_email_html(matches: dict, ip: str | None = None):
             <td style="background:#f8fafc;border-radius:0 0 12px 12px;padding:12px 22px 24px 22px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
                      style="border-top:1px solid #e2e8f0;padding-top:16px;">
+                <tr>
+                  <td style="padding-bottom:14px;">
+                    <a href="{DASHBOARD_URL}" target="_blank"
+                       style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;
+                              font-size:13px;font-weight:700;padding:10px 16px;border-radius:10px;">
+                      📊 56세 박사 적합도 대시보드 바로가기 →
+                    </a>
+                    <div style="color:#64748b;font-size:11px;margin-top:6px;">{DASHBOARD_URL}</div>
+                  </td>
+                </tr>
                 <tr>
                   <td style="color:#94a3b8;font-size:12px;line-height:1.7;">
                     🌐 GitHub Actions IP: <span style="color:#475569;font-weight:600;">{_esc(ip)}</span><br>
@@ -573,6 +763,31 @@ def build_email_html(matches: dict, ip: str | None = None):
 </body>
 </html>'''
     return html
+
+
+def update_dashboard_data(matches: dict):
+    """수집한 공고를 data/postings.json 아카이브에 기록하고 docs/data.json 을 다시 만든다.
+
+    이메일 발송 성공/실패와 무관하게 대시보드 데이터는 갱신되도록 main() 에서 먼저 호출한다.
+    실패해도 알림(이메일·Issue) 흐름은 막지 않는다.
+    """
+    try:
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        store_path = os.path.join(base_dir, "data", "postings.json")
+        out_path = os.path.join(base_dir, "docs", "data.json")
+        store = postings.load_store(store_path)
+        stats = postings.record_matches(store, matches)
+        postings.save_store(store, store_path)
+        data = build_dashboard.build_and_write(store_path, out_path)
+        k = data["kpis"]
+        log(f"[INFO] 대시보드 데이터 갱신: 공고 신규 {stats['added']}건 · 갱신 {stats['updated']}건 · "
+            f"전체 {k['total_postings']}건 · 56세 박사 적합 {k['fit_postings']}건 · "
+            f"산학·비전임 {k['priority_postings']}건")
+        return stats
+    except Exception as e:
+        log(f"[WARN] 대시보드 데이터 갱신 실패: {type(e).__name__}: {e}")
+        return None
+
 
 # ---------------------------------------------------------
 # SMTP 사전 연결 테스트
@@ -971,6 +1186,10 @@ def main():
     if not matches:
         log("키워드 관련 링크 없음. 이메일/Issue 발송하지 않음.")
         return
+
+    # 대시보드 데이터 갱신 (수집 공고 아카이브 기록 + docs/data.json 재생성)
+    #   이메일 발송 성공/실패와 무관하게 대시보드가 최신 상태가 되도록 먼저 수행한다.
+    update_dashboard_data(matches)
 
     ip = get_public_ip()
     body = build_email_body(matches, ip)

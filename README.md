@@ -26,26 +26,39 @@ flowchart LR
     subgraph PIPE["hibrain-prof-notifier"]
         direction LR
         M["📡 main.py<br/><b>수집·선별·발송</b>"]
+        CL["🎯 classifier.py<br/><b>적합도 분류·점수</b>"]
         W["📊 weekly_summary.py<br/><b>주간 집계</b>"]
+        D["📈 build_dashboard.py<br/><b>대시보드 데이터 생성</b>"]
     end
 
     subgraph OUT["📤 출력"]
         MAIL["📧 HTML 이메일"]
         ISS["🐙 GitHub Issue"]
         JSON["🗂️ university_hiring_status.json"]
+        ARV["🗃️ data/postings.json"]
+        WEB["📊 docs/data.json → GitHub Pages 대시보드"]
     end
 
     SRC --> M
     CFG --> M
-    M -->|알림 발송| MAIL
+    M -->|적합도·우선 정렬| CL
+    CL -->|배지·배너| MAIL
     M -->|결과 기록| ISS
+    M -->|공고 아카이브| ARV
+    ARV --> D
     ISS -->|주간 파싱| W
+    ISS -->|이력 동기화| D
     W -->|현황 커밋| JSON
+    D -->|커밋| WEB
 ```
 
 | 컴포넌트 | 역할 | 한 줄 설명 |
 | --- | --- | --- |
 | `main.py` | 📡 **수집·선별·발송** | Hibrain 모바일 페이지를 크롤링해 교수 임용 공고만 선별하고 이메일·Issue로 발송 |
+| `classifier.py` | 🎯 **적합도 분류·점수** | 56세 희망퇴직 박사(공학·AI/SW) 관점의 트랙 분류·적합도 점수·마감일 파싱 (투명한 키워드 규칙) |
+| `postings.py` | 🗃️ **공고 아카이브** | 수집 공고를 `data/postings.json`에 중복 제거·병합하고 알림 Issue 이력에서 복원 |
+| `build_dashboard.py` | 📈 **대시보드 데이터** | 아카이브 → `docs/data.json` (KPI·차트·추천 공고) 생성 |
+| `docs/` | 📊 **정적 대시보드** | GitHub Pages에서 바로 보는 적합도 대시보드 (`index.html`, `data.json`) |
 | `weekly_summary.py` | 📊 **주간 집계** | GitHub Issue에 쌓인 알림을 파싱해 대학별 주간 채용 현황 JSON을 갱신 |
 | `config.json` / `keywords.txt` | ⚙️ **입력 설정** | 크롤링 대상·필터·대학 키워드 정의 |
 | `.github/workflows/` | ⚡ **자동 실행** | 일일 알림·주간 요약 워크플로우 스케줄링 |
@@ -94,7 +107,9 @@ sequenceDiagram
 * 🎓 **교수 임용(채용) 공고만 선별 수집** — 기업·연구원·Post-Doc·시간강사 등 비전임 공고는 자동 제외
   (**산학협력중점교수·산학중점교수·겸임교수(산학) 등 산학 교수 채용도 포함**되며, 산학장학생·산학협력단 직원 등 교수가 아닌 공고는 제외됩니다. → `test_faculty_filter.py` 회귀 테스트로 보장)
 * 🏷 **공고 제목·모집기간을 이메일에 함께 표시**
-* 🤝 **산학협력(산학) 교수 공고 배경색 강조** — 제목에 `산학`이 포함된 공고는 이메일에서 앰버 톤 배경·`🤝 산학` 배지·형광펜 효과로 눈에 띄게 표시 (평문 폴백에는 `🤝[산학]` 태그, 강조어는 `industry_academic_terms`로 조정)
+* 🎯 **56세 희망퇴직 박사 관점 적합도 분류·점수화** — 모든 공고 제목을 투명한 키워드 규칙으로 트랙 분류(산학·실무 / 비전임·초빙 / 연구·강의 / 일반 전임 / 연구원 / 판별 불가)하고 0~100점 적합도 점수와 매칭 사유 태그를 계산 (`classifier.py`)
+* 🏆 **이메일 우선 정렬·하이라이트** — `산학협력`·`비전임`·`초빙교수`·`겸임`·`특임`·`객원`·`연구교수`·`강의전담`·`교육중점`·`실무`·`현장`·`센터장`·`단장` 등 56세 박사가 응시하기 좋은 공고를 **대학 카드·공고 행 모두에서 맨 위로 우선 정렬**하고, 상단 요약 배너에 **"이 중 56세 박사 적합 N건(산학·비전임)"** 한 줄을 표시. 해당 공고에는 강조 테두리 + 배지(`🎯 산학·비전임 추천` / `⭐ 56세 박사 적합` / `🔹 연구·강의 트랙`)와 매칭 사유 태그·적합도 점수를 붙임. 일반 전임(정년트랙)은 `일반 전임 · 경쟁 높음`으로 구분해 비교군으로 남김
+* 📊 **56세 박사 적합도 대시보드 (GitHub Pages)** — KPI 카드 · 트랙별 분포 · 마감 일정 분포 · 상위 대학 · 적합도 분포 · 전공 키워드 히트 차트 + 인터랙티브 필터/검색/추천 공고 카드. 새 공고를 수집할 때마다 `docs/data.json`이 자동 갱신됨 → <https://leemgs.github.io/hibrain-prof-notifier/>
 * 📡 **m.hibrain.net 모바일 페이지 기반 안정적 크롤링**
 * 🛡 **403 방지를 위한 브라우저 UA·헤더·세션 자동 설정**
 * 📅 **모집 기간 자동 추출**
@@ -111,18 +126,29 @@ sequenceDiagram
 
 ```bash
 .
-├── main.py             # 메인 실행 파일 (크롤링 → HTML 이메일 발송 → Issue 생성)
+├── main.py             # 메인 실행 파일 (크롤링 → HTML 이메일 발송 → Issue 생성 → 대시보드 갱신)
+├── classifier.py       # 56세 박사 관점 트랙 분류·적합도 점수·마감일 파싱 (공통 규칙)
+├── postings.py         # 공고 아카이브(data/postings.json) 관리·Issue 이력 동기화
+├── build_dashboard.py  # data/postings.json → docs/data.json 대시보드 데이터 생성
 ├── weekly_summary.py   # 주간 채용 공지 현황 요약 스크립트
+├── test_faculty_filter.py # 교수 임용 필터 회귀 테스트
+├── test_dashboard.py   # 분류기·대시보드·이메일 렌더·자동 갱신 회귀 테스트
 ├── config.json         # 설정 파일 (User-Agent, 대상 URL, max_links)
 ├── keywords.txt        # 검색할 대학교 키워드 목록
 ├── requirements.txt    # 필요한 Python 패키지 (requests, beautifulsoup4)
 ├── data/
 │   ├── email.json      # 이메일 전송 상세 설정 (SMTP 서버, 발신/수신인 등)
+│   ├── postings.json   # [자동 생성] 수집 공고 아카이브 (중복 제거·누적)
 │   └── university_hiring_status.json # [자동 생성] 주간 교수 채용 현황 요약 데이터
+├── docs/               # GitHub Pages 대시보드 (정적)
+│   ├── index.html      # 대시보드 화면 (한국어 UI, 반응형)
+│   ├── assets/         # style.css · app.js
+│   ├── vendor/         # chart.umd.min.js (Chart.js 4.4.7, 저장소에 포함)
+│   └── data.json       # [자동 생성] 대시보드 데이터 (KPI·차트·추천 공고)
 ├── .github/
 │   └── workflows/
-│       ├── hibrain-notifier.yml   # 일일 임용 공지 알림 워크플로우
-│       └── weekly-summary.yml     # 주간 현황 집계 + 자동 커밋 워크플로우
+│       ├── hibrain-notifier.yml   # 일일 임용 공지 알림 + 대시보드 데이터 커밋
+│       └── weekly-summary.yml     # 주간 현황 집계 + 대시보드 동기화 커밋
 └── README.md           # 프로젝트 설명
 ```
 
@@ -272,11 +298,34 @@ Hibrain 모바일 페이지 구조에 맞춘 자동 파싱:
 
 수집된 교수 공고 중 제목에 `산학`이 포함된 **산학협력중점교수·산학중점교수·산학협력교수·겸임교수(산학)** 등 산학 교수 자리는 이메일에서 한눈에 구분되도록 강조합니다.
 
-* **HTML 이메일**: 앰버 톤 배경(`#fffbeb`) 카드 + 왼쪽 강조선 + `🤝 산학` 배지 + 제목 형광펜(`#fef3c7`) 효과로 표시하고, 대학 카드 헤더에도 `🤝 산학 N건` 배지를 추가
-* **평문 폴백**: 해당 링크 앞에 `🤝[산학]` 태그를 붙여 표시
-* 판별은 `is_industry_academic_posting()`이 담당하며, 강조어 목록은 `config.json`의 `industry_academic_terms`(기본값 `["산학"]`)로 조정할 수 있습니다. (→ `test_faculty_filter.py` 회귀 테스트로 보장)
+* **HTML 이메일**: 앰버 톤 배경(`#fffbeb`) 카드 + 왼쪽 강조선 + `🎯 산학·비전임 추천` 배지 + 제목 형광펜(`#fef3c7`) 효과로 표시 (기존 `🤝 산학` 강조 스타일을 56세 박사 적합도 배지 체계로 확장)
+* **평문 폴백**: 해당 링크 앞에 `🎯[산학·비전임 추천]` 태그를 붙여 표시
+* 산학 판별의 기존 함수 `is_industry_academic_posting()`과 `config.json`의 `industry_academic_terms` 설정은 그대로 유지됩니다. (→ `test_faculty_filter.py` 회귀 테스트로 보장)
+* 이메일 표시용 분류는 `classifier.py`가 담당하며, `산학협력단`(조직명)·`다산학부`(아주대 다산학부대학)처럼 `산학`이 우연히 들어간 표현은 오탐으로 보지 않습니다.
 
 > 산학 교수 공고의 **수집 자체**는 교수 임용 필터(위 4번)가 담당하며, 이 강조는 이미 수집된 공고의 **표시 방식**만 바꿉니다.
+
+### ● 6. 56세 희망퇴직 박사 적합도 분류·대시보드
+
+타겟: **56세 희망퇴직 박사(공학·AI/SW/시스템 연구 경력)**가 실제 학교 현장에서 응시·합격·조인하기 좋은 공고.
+
+**트랙 분류** (`classifier.classify_track`, 위에서부터 먼저 일치하는 트랙)
+
+| 트랙 | 판정 키워드(제목) | 의미 |
+| --- | --- | --- |
+| 🎯 산학·실무 | `산학협력중점교수` `산학중점교수` `산학협력교수` `산학협력` `산학중점` `산학` | 최우선 적합 (단, `산학협력단`·`다산학부`는 제외) |
+| ⭐ 비전임·초빙 | `비전임` `겸임` `초빙교수` `초빙교원` `특임` `객원` `계약교수` `계약교원` `특별계약교원` `특별임용교원` `강의전담` `전담교수` `교육중점` `실무` `현장` `센터장` `단장` | 적합 |
+| 🔹 연구·강의 | `연구교수` `학술연구교수` `BK연구교수` `연구교원` `강의교수`, `강사` | 연구교수·강의교수는 50점 이상이면 적합, `강사` 단독은 -12점 |
+| ⚪ 일반 전임 | `전임교원` `신임교원` `정년트랙` `교수+초빙/채용/모집` | 숨기지 않는 비교군 "일반 전임(경쟁 높음)" |
+| 🔬 연구원(비교수) | `전문연구원` `선임연구원` `연구원` | 수집 필터의 `교수` 부분일치(예: 교수학습개발센터 연구원)로 유입된 비교수 직군 |
+| ❔ 판별 불가 | (제목 미수집 과거 공고) | 전체 집계에는 포함, 적합 비율 계산에서는 제외 |
+
+* `초빙`은 일반 전임 공고 제목에도 흔히 쓰이므로(`전임교원 초빙`) `초빙교수/초빙교원` 형태일 때만 비전임 신호로 인정합니다.
+* **전공/경력 시너지 키워드**: `AI` `인공지능` `SW` `소프트웨어` `컴퓨터` `데이터` `반도체` `전자` `정보통신` `로봇` `보안` `빅데이터` `임베디드` `클라우드`
+* **적합도 점수(0~100)** = 트랙별 기본점수(산학 70 · 비전임 62 · 연구/강의 50 · 일반 전임 32 · 연구원 25) + 우선 신호 1개당 +4(최대 +12) + 전공 시너지 1개당 +8(최대 +24) − 강사 단독 -12
+* **적합** = 산학·실무 트랙 또는 비전임·초빙 트랙, 또는 연구·강의 트랙 중 50점 이상 / **산학·비전임(최우선)** = 산학·실무 + 비전임·초빙
+* **마감일 파싱**: `26.12.21~26.12.29` 같은 모집기간을 마감일로 변환하고, `~오늘마감`/`~내일마감`은 마지막 감지일(KST) 기준으로 환산합니다. `채용시까지`·`상시`는 상시 모집으로, `공고문참조`·`관련URL참조`는 마감일 미상으로 둡니다.
+* 모든 규칙과 판정 사유(`reason`)는 대시보드의 **"적합 기준"** 패널과 `docs/data.json`의 `rules`에 그대로 공개됩니다. 공고 **본문 자격요건은 수집하지 않으므로** 제목 기반 점수는 1차 필터로만 쓰고 지원 전 하이브레인 원문을 확인해야 합니다.
 
 ---
 
@@ -284,24 +333,28 @@ Hibrain 모바일 페이지 구조에 맞춘 자동 파싱:
 
 이메일은 **HTML 카드 디자인**으로 발송되며, HTML을 지원하지 않는 클라이언트를 위해 아래와 같은 **평문(plain text) 폴백**이 함께 전송됩니다(`multipart/alternative`).
 
-* 상단 헤더: 감지된 대학 수 / 교수 임용 공고 건수 요약
-* 대학별 카드: 학교명 · 공고 건수 배지 · **공고 제목(클릭 링크)** · 공고별 모집기간
-* 푸터: GitHub Actions 실행 IP · 저장소 주소
+* 상단 헤더: 감지된 대학 수 / 교수 임용 공고 건수 요약 + **요약 배너** `🎯 이 중 56세 박사 적합 N건(산학·비전임)` + 대시보드 링크
+* 대학별 카드: **적합 공고를 보유한 대학·공고가 맨 위로 우선 정렬** · 학교명 · `🎯 56세 박사 적합 N건` 배지 · 공고 건수 배지 · 공고 제목(클릭 링크) · 공고별 모집기간
+* 적합 공고 행: 강조 테두리·배경 + 배지(`🎯 산학·비전임 추천` / `⭐ 56세 박사 적합` / `🔹 연구·강의 트랙`) + 매칭 사유 태그(`산학협력중점교수`, `컴퓨터` 등) + `적합도 NN점`
+* 일반 전임 행: `일반 전임 · 경쟁 높음` 회색 배지로 비교군 표시
+* 푸터: **📊 56세 박사 적합도 대시보드 바로가기 버튼** · GitHub Actions 실행 IP · 저장소 주소
 
-평문 폴백 예시(공고 제목이 `[ ]` 안에 함께 표기됩니다):
+평문 폴백 예시(공고 제목이 `[ ]` 안에 함께 표기되며, 적합 공고에 배지 태그가 붙습니다):
 
 ```
 [Hibrain 임용 알리미] 지정 키워드 신규 감지 결과
 
 - 깃허브 액션 IP주소: 59.12.126.245
+- 🎯 이 중 56세 박사 적합 2건(산학·비전임) — 적합 공고를 맨 위로 우선 정렬
 
-■ 키워드: 경희대학교 (모집기간: 26.06.29~26.07.09)
-  - 관련 링크 1: [경희대학교 서울캠퍼스 2026학년도 2학기 교수 초빙 (추가)] https://m.hibrain.net/recruitment/...
+■ 키워드: 명지대학교 (모집기간: 26.12.21~26.12.29)
+  - 관련 링크 1: ⭐[56세 박사 적합] [명지대학교 2027학년도 1학기 비전임교원 초빙] https://m.hibrain.net/recruitment/recruits/3609902?...
 
-■ 키워드: 성결대학교 (모집기간: 26.06.19~26.07.03)
-  - 관련 링크 1: [성결대학교 2026학년도 2학기 전임교원 초빙] https://m.hibrain.net/recruitment/...
+■ 키워드: 수원대학교 (모집기간: 26.12.23~26.12.31)
+  - 관련 링크 1: [수원대학교 2027-1차 전임교원 초빙] https://m.hibrain.net/recruitment/recruits/3609299?...
 
 -----
+📊 56세 박사 적합도 대시보드: https://leemgs.github.io/hibrain-prof-notifier/
 GitHub Repo Address:
 https://github.com/leemgs/hibrain-prof-notifier/
 ```
@@ -316,7 +369,7 @@ https://github.com/leemgs/hibrain-prof-notifier/
 
 ### 1) 일일 알림 — `.github/workflows/hibrain-notifier.yml`
 
-매일 KST 08:00(UTC 23:00)에 실행되어 신규 공지를 감지하고 이메일·Issue를 발송합니다.
+매일 KST 08:00(UTC 23:00)에 실행되어 신규 공지를 감지하고 이메일·Issue를 발송한 뒤, **`data/postings.json`·`docs/data.json`을 자동 커밋·푸시**합니다.
 
 ```yaml
 name: Hibrain 교수 임용 소식 알리미
@@ -328,8 +381,8 @@ on:
   workflow_dispatch:  # 수동 실행용
 
 permissions:
-  contents: read
-  issues: write       # Issue 생성 권한
+  contents: write    # 대시보드 데이터 커밋/푸시
+  issues: write      # Issue 생성 권한
 
 jobs:
   check-hibrain:
@@ -340,17 +393,27 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
-      - run: python main.py
+      - run: python main.py          # 수집·발송 + data/postings.json·docs/data.json 갱신
         env:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit dashboard data
+        if: always()                 # 이메일 발송이 실패해도 수집분은 대시보드에 반영
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/postings.json docs/data.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore: Update dashboard data [skip ci]"
+          git pull --rebase --autostash origin main
+          git push origin main
 ```
 
 > ⚠️ 필요한 시크릿: `GMAIL_APP_PASSWORD`(Gmail 앱 비밀번호). `GITHUB_TOKEN`은 Actions가 자동 제공합니다.
 
 ### 2) 주간 요약 — `.github/workflows/weekly-summary.yml`
 
-매주 토요일 KST 09:00(UTC 00:00)에 실행되어 직전 월~금 알림을 집계하고 `data/university_hiring_status.json`을 자동 커밋·푸시합니다. (자세한 내용은 아래 **「주간 채용 공지 현황 요약 및 자동 커밋」** 섹션 참조)
+매주 토요일 KST 09:00(UTC 00:00)에 실행되어 직전 월~금 알림을 집계하고 `data/university_hiring_status.json`을 자동 커밋·푸시합니다. 이때 `build_dashboard.py --sync-issues`로 알림 Issue 이력을 `data/postings.json`에 동기화하고 `docs/data.json`도 함께 갱신합니다. (자세한 내용은 아래 **「주간 채용 공지 현황 요약 및 자동 커밋」** 섹션 참조)
 
 ---
 
@@ -457,6 +520,17 @@ sudo systemctl stop github-actions-runner-hibrain-prof-notifier.service
 2. `web_addresses`에 m.hibrain.net URL 사용
 3. `print()` 로그로 파싱되는 기간·링크 확인
 4. Gmail SMTP 오류가 있으면 앱 비밀번호 확인
+5. 로컬 회귀 테스트(실제 발송·크롤링 없이 검증):
+   ```bash
+   python test_faculty_filter.py   # 교수 임용 필터(산학 포함/제외) 회귀 테스트
+   python test_dashboard.py        # 분류기·점수·마감일·Issue 파서·대시보드 데이터·이메일 렌더·자동 갱신
+   ```
+6. 대시보드 로컬 미리보기:
+   ```bash
+   python build_dashboard.py      # data/postings.json → docs/data.json
+   python -m http.server 8000 -d docs   # http://localhost:8000 접속
+   ```
+   (GitHub Issue 이력에서 아카이브를 다시 만들려면 `python build_dashboard.py --sync-issues`)
 
 ---
 
@@ -470,6 +544,32 @@ GitHub Actions는 60일 동안 저장소에 커밋 등 코드 변화가 전혀 �
 2. **주간 자동 커밋 워크플로우 (`.github/workflows/weekly-summary.yml`)**:
    * 매주 토요일 오전 9시(KST)에 동작하여 위 요약 스크립트를 수행합니다.
    * `data/university_hiring_status.json` 파일에 변경이 생기면 자동으로 커밋 및 푸시하여 저장소를 활성화된 상태로 유지합니다.
+
+---
+
+## 📊 56세 박사 적합도 대시보드 (GitHub Pages)
+
+👉 **<https://leemgs.github.io/hibrain-prof-notifier/>** (저장소 `docs/` 폴더, GitHub Pages 소스: `main` / `/docs`. `docs/.nojekyll`로 정적 파일 그대로 서빙)
+
+**구성** (모바일/데스크톱 반응형 · 한국어 UI · Chart.js 4.4.7 저장소 내 포함)
+
+1. **KPI 카드**: 전체 수집 공고 · 🎯 56세 박사 적합 공고 수·비율 · ⏰ 마감 임박(D-7) · 🤝 산학·비전임 수 · 🏫 수집 대학 수 (카드를 누르면 해당 필터가 켜짐)
+2. **차트**
+   * ① 트랙별 분포 (산학·실무 / 비전임·초빙 / 연구·강의 vs 일반 전임 / 연구원 / 판별 불가) — 도넛
+   * ② 마감 일정 분포 (마감 지남 · D-3 · D-4~7 · D-8~14 · D-15~30 · D-31+ · 상시 · 미상, 적합/그 외 누적) — 막대
+   * ③ 상위 대학 · 공고 유형 (상위 12곳, 적합/그 외 누적) — 가로 막대
+   * ④ 적합도 분포 (0~100점 구간 히스토그램) + ⑤ 전공 키워드 히트 (AI·컴퓨터·전자 등)
+3. **인터랙티브 필터**: 검색(대학·제목·키워드) · 트랙 선택 · 정렬(추천순/적합도순/마감 임박순/최신 수집순) · `🎯 56세 박사 적합만` `🤝 산학·비전임만` `⏰ 마감 임박 D-7` `🟢 지금 모집 중`
+4. **추천 공고 카드**: 원문 하이브레인 링크 · D-Day(열람 시점 KST 기준 실시간 계산) · 적합도 점수 · 이유 태그 · 판정 사유 · 최초/최근 감지일
+5. **적합 기준 패널**: 트랙·키워드·점수 공식·데이터 한계를 화면에서 그대로 공개
+
+**데이터 원칙 — 실제 수집 데이터만 사용(가짜/샘플 없음)**
+
+* `data/postings.json`: `main.py`가 실시간 수집한 공고 + 알림 Issue 이력 전체(2025-12 ~)에서 복원한 고유 공고 아카이브. 하이브레인 채용 고유번호(`/recruits/{id}`) 기준 중복 제거.
+* `docs/data.json`: `build_dashboard.py`가 아카이브에서 계산한 KPI·차트·추천 공고 목록. 자동 생성 파일이며 직접 수정하지 않습니다.
+* 제목을 수집하지 못한 과거 공고(2026-06 이전)는 **판별 불가**로 전체 집계에만 포함하고 적합 비율 계산에서는 제외합니다(대시보드에 건수 표기).
+* D-Day·모집 상태는 `data.json`의 마감일을 기준으로 **페이지를 여는 시점(KST)** 에 다시 계산하므로 데이터 생성일이 지나도 최신 상태로 표시됩니다.
+* 새 공고를 수집하면 `.github/workflows/hibrain-notifier.yml`이 `data/postings.json`·`docs/data.json`을, 주간 워크플로우가 Issue 동기화와 함께 `docs/data.json`을 자동 커밋합니다.
 
 ---
 
