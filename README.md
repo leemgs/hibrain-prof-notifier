@@ -149,6 +149,8 @@ sequenceDiagram
 │   ├── assets/         # style.css · app.js
 │   ├── vendor/         # chart.umd.min.js (Chart.js 4.4.7, 저장소에 포함)
 │   └── data.json       # [자동 생성] 대시보드 데이터 (KPI·차트·추천 공고)
+├── assets/
+│   └── repo-logo.svg   # README 상단 로고
 ├── .github/
 │   └── workflows/
 │       ├── hibrain-notifier.yml   # 일일 임용 공지 알림 + 대시보드 데이터 커밋
@@ -201,6 +203,17 @@ export GMAIL_APP_PASSWORD="your_google_app_password"
 ```
 
 > ❗ Gmail을 사용하는 경우, 2단계 인증 활성화 후 생성한 **앱 비밀번호**를 입력해야 합니다.
+
+코드가 읽는 환경 변수 전체 목록 (값은 저장소에 넣지 말고 환경변수/GitHub Secrets로만 주입):
+
+| 환경 변수 | 사용 위치 | 설명 |
+| --- | --- | --- |
+| `GMAIL_APP_PASSWORD` | `main.py` | Gmail SMTP 앱 비밀번호 (필수) |
+| `SMTP_PASS` | `main.py` | `GMAIL_APP_PASSWORD`의 하위 호환 이름 |
+| `GMAIL_USER` | `main.py` | 설정 시 `email.json`의 `smtp_user`/`sender`를 덮어씀 |
+| `TARGET_EMAIL` | `main.py` | 설정 시 `email.json`의 `receivers`를 이 주소 하나로 덮어씀 |
+| `GITHUB_TOKEN` / `GITHUB_REPOSITORY` | `main.py`, `weekly_summary.py`, `postings.py` | Issue 생성·조회 (Actions에서 자동 제공) |
+| `GITHUB_ACTIONS` | `weekly_summary.py` | `true`일 때만 주간 현황·대시보드 데이터를 자동 커밋·푸시 |
 
 ### 4) 실행
 
@@ -401,11 +414,12 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python main.py          # 수집·발송 + data/postings.json·docs/data.json 갱신
         env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
 
-> ⚠️ 필요한 시크릿: `GMAIL_APP_PASSWORD`(Gmail 앱 비밀번호). `GITHUB_TOKEN`은 Actions가 자동 제공합니다.
+> ⚠️ 필요한 시크릿: `GMAIL_APP_PASSWORD`(Gmail 앱 비밀번호). `GMAIL_USER`는 선택(미설정 시 `email.json`의 `smtp_user` 사용). `GITHUB_TOKEN`은 Actions가 자동 제공합니다.
 
 ### 2) 주간 요약 — `.github/workflows/weekly-summary.yml`
 
@@ -520,6 +534,7 @@ sudo systemctl stop github-actions-runner-hibrain-prof-notifier.service
    ```bash
    python test_faculty_filter.py   # 교수 임용 필터(산학 포함/제외) 회귀 테스트
    python test_dashboard.py        # 분류기·점수·마감일·Issue 파서·대시보드 데이터·이메일 렌더·자동 갱신
+   python -m pytest -q             # 두 테스트 파일을 pytest로 한 번에 실행 (pytest 설치 시)
    ```
 6. 대시보드 로컬 미리보기:
    ```bash
