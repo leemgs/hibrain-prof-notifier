@@ -126,8 +126,8 @@ def is_notification_issue(title: str) -> bool:
 
 _KEYWORD_HEADER_RE = re.compile(r"^■\s*키워드:\s*(?P<univ>.*?)\s*\(모집기간:\s*(?P<period>.*?)\)\s*$")
 _LINK_LINE_RE = re.compile(r"^\s*-\s*관련\s*링크\s*\d+\s*:\s*(?P<rest>.+?)\s*$")
-_URL_RE = re.compile(r"https?://\S+")
-_TITLE_BRACKET_RE = re.compile(r"\[([^\[\]]+)\]")
+_URL_RE = re.compile(r"https?://\S+$")
+_PLAIN_TAG_RE = re.compile(r"^(?:🎯\[산학·비전임 추천\]|⭐\[56세 박사 적합\]|🔹\[연구·강의\])\s*")
 
 
 def parse_issue_body(body: str) -> list[dict]:
@@ -169,11 +169,10 @@ def parse_issue_body(body: str) -> list[dict]:
             continue
         url = url_match.group(0).strip()
         before_url = rest[: url_match.start()].strip()
-        # 제목은 URL 앞의 마지막 [ ... ] (배지/태그 대괄호보다 뒤에 온다)
-        title = ""
-        brackets = _TITLE_BRACKET_RE.findall(before_url)
-        if brackets:
-            title = brackets[-1].strip()
+        # 알려진 배지만 제거하고 제목의 외부 대괄호만 벗긴다.
+        # 제목 자체에 [학과] 등의 대괄호가 있어도 전체 제목을 보존한다.
+        title_text = _PLAIN_TAG_RE.sub("", before_url).strip()
+        title = title_text[1:-1].strip() if title_text.startswith("[") and title_text.endswith("]") else ""
         results.append({
             "id": recruit_key(url),
             "university": current_univ,
@@ -197,7 +196,7 @@ def merge_into(store: dict, rec: dict, detected_at) -> str:
 
     existing = next((p for p in postings if str(p.get("id")) == pid), None)
     if existing is None:
-        postings.append({
+        entry = {
             "id": pid,
             "university": rec.get("university", ""),
             "title": rec.get("title", "") or "",
@@ -205,7 +204,10 @@ def merge_into(store: dict, rec: dict, detected_at) -> str:
             "period": rec.get("period", "") or "",
             "first_seen": ts,
             "last_seen": ts,
-        })
+        }
+        if rec.get("issue") is not None:
+            entry["issue"] = rec["issue"]
+        postings.append(entry)
         return "added"
 
     # 시간 순서 보장: 더 이른 감지가 뒤늦게 들어와도 first_seen 은 최솟값 유지
