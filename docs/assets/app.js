@@ -666,9 +666,125 @@
 
   // ───────── 전체 렌더 ─────────
 
+  // ⑥ 월별 공고 추이(모집 시작월 × 트랙) · ⑦ 대학 × 트랙 구성표 — ROWS(data.json postings)만 사용
+  function renderTrendViews() {
+    var note = document.getElementById('chart-months-note');
+    var byMonth = {}, noStart = 0;
+    ROWS.forEach(function (p) {
+      var m = /^\d{4}-\d{2}/.test(p.start || '') ? p.start.slice(0, 7) : null;
+      if (!m) { noStart++; return; }
+      byMonth[m] = byMonth[m] || {};
+      byMonth[m][p.track] = (byMonth[m][p.track] || 0) + 1;
+    });
+    var keys = Object.keys(byMonth).sort();
+    var months = [];
+    if (keys.length) {
+      var y = +keys[0].slice(0, 4), mo = +keys[0].slice(5, 7);
+      var last = keys[keys.length - 1];
+      for (var guard = 0; guard < 240; guard++) {
+        var k = y + '-' + (mo < 10 ? '0' : '') + mo;
+        months.push(k);
+        if (k === last) break;
+        mo++; if (mo > 12) { mo = 1; y++; }
+      }
+    }
+    var dated = ROWS.length - noStart;
+    if (note) note.textContent = '시작일이 있는 공고 ' + dated.toLocaleString('ko-KR') + '건 · 시작일 미상 ' + noStart + '건은 제외'
+      + (months.length ? ' · 범위 ' + months[0] + ' ~ ' + months[months.length - 1] : '') + ' (산출: data.json postings.start)';
+    if (window.Chart && document.getElementById('chart-months')) {
+      destroyChart('chart-months');
+      if (!months.length) {
+        chartEmpty('chart-months', '시작일이 있는 공고가 아직 없습니다.');
+      } else {
+        charts['chart-months'] = new Chart(document.getElementById('chart-months'), {
+          type: 'bar',
+          data: {
+            labels: months.map(function (m) { return m.slice(2).replace('-', '.'); }),
+            datasets: TRACK_ORDER.map(function (t) {
+              return {
+                label: TRACK_META[t].label,
+                data: months.map(function (m) { return (byMonth[m] && byMonth[m][t]) || 0; }),
+                backgroundColor: TRACK_META[t].color, borderRadius: 3, stack: 'm'
+              };
+            })
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+              tooltip: {
+                mode: 'index', intersect: false,
+                filter: function (item) { return item.parsed.y > 0; },
+                callbacks: {
+                  title: function (items) { return months[items[0].dataIndex] + ' 시작 공고'; },
+                  label: function (ctx) { return ' ' + ctx.dataset.label + ': ' + ctx.parsed.y + '건'; },
+                  footer: function (items) {
+                    var m = months[items[0].dataIndex], n = 0;
+                    Object.keys(byMonth[m] || {}).forEach(function (t) { n += byMonth[m][t]; });
+                    return '합계 ' + n + '건';
+                  }
+                }
+              }
+            },
+            scales: {
+              x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 }, maxRotation: 0, autoSkip: true } },
+              y: { stacked: true, beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#eef2f7' } }
+            }
+          },
+          plugins: [{
+            id: 'monthTotals',
+            afterDatasetsDraw: function (chart) {
+              var ctx = chart.ctx, top = chart.data.datasets.length - 1;
+              ctx.save(); ctx.font = '700 11px ' + Chart.defaults.font.family; ctx.fillStyle = '#334155'; ctx.textAlign = 'center';
+              chart.data.labels.forEach(function (_, i) {
+                var n = 0, yTop = null;
+                chart.data.datasets.forEach(function (ds, di) {
+                  if (!chart.isDatasetVisible(di)) return;
+                  n += ds.data[i] || 0;
+                  var el = chart.getDatasetMeta(di).data[i];
+                  if (el && (ds.data[i] || 0) > 0 && (yTop === null || el.y < yTop)) yTop = el.y;
+                });
+                var x = chart.getDatasetMeta(top).data[i];
+                if (n && x && yTop !== null) ctx.fillText(String(n), x.x, yTop - 4);
+              });
+              ctx.restore();
+            }
+          }]
+        });
+      }
+    }
+
+    // ⑦ 대학 × 트랙
+    var box = document.getElementById('univ-track-matrix');
+    if (!box) return;
+    var byUniv = {};
+    ROWS.forEach(function (p) {
+      var u = p.university || '대학 미상';
+      var r = byUniv[u] = byUniv[u] || { u: u, total: 0, fit: 0, t: {} };
+      r.total++; if (p.fit) r.fit++;
+      r.t[p.track] = (r.t[p.track] || 0) + 1;
+    });
+    var rows = Object.keys(byUniv).map(function (u) { return byUniv[u]; })
+      .sort(function (a, b) { return (b.total - a.total) || (b.fit - a.fit) || a.u.localeCompare(b.u); }).slice(0, 12);
+    if (!rows.length) { box.innerHTML = '<p class="chart-note">표시할 공고가 없습니다.</p>'; return; }
+    var max = 1;
+    rows.forEach(function (r) { TRACK_ORDER.forEach(function (t) { max = Math.max(max, r.t[t] || 0); }); });
+    var head = '<tr><th scope="col">대학</th>' + TRACK_ORDER.map(function (t) {
+      return '<th scope="col"><span class="ut-key" style="background:' + TRACK_META[t].color + '"></span>' + esc(TRACK_META[t].label) + '</th>';
+    }).join('') + '<th scope="col">합계</th><th scope="col">⭐ 적합</th></tr>';
+    var body = rows.map(function (r) {
+      return '<tr><th scope="row" title="' + esc(r.u) + '">' + esc(r.u) + '</th>' + TRACK_ORDER.map(function (t) {
+        var n = r.t[t] || 0, a = n / max;
+        var c = t === 'tenure' || t === 'staff' || t === 'other' ? '#475569' : TRACK_META[t].color;
+        return '<td class="' + (a > 0.55 ? 'hot' : '') + '" style="--a:' + a.toFixed(3) + ';--c:' + c + '" title="' + esc(r.u) + ' · ' + esc(TRACK_META[t].label) + ' ' + n + '건">' + (n || '') + '</td>';
+      }).join('') + '<td class="ut-sum">' + r.total + '</td><td class="ut-fit">' + (r.fit || '–') + '</td></tr>';
+    }).join('');
+    box.innerHTML = '<table class="ut-table"><caption class="chart-note" style="caption-side:bottom;text-align:left">산출: data.json postings의 university × track 건수 (전체 ' + ROWS.length + '건 중 상위 12개 대학)</caption><thead>' + head + '</thead><tbody>' + body + '</tbody></table>';
+  }
+
   // Accessible table view of the existing chart data, not a new classification.
   function renderChartDataTables() {
-    ['chart-tracks', 'chart-deadline', 'chart-universities', 'chart-scores', 'chart-synergy'].forEach(function (id) {
+    ['chart-tracks', 'chart-deadline', 'chart-universities', 'chart-scores', 'chart-synergy', 'chart-months'].forEach(function (id) {
       var container = document.getElementById(id + '-table');
       if (!container) return;
       container.textContent = '';
@@ -719,6 +835,7 @@
     syncControls();
     renderKpis();
     renderCharts();
+    renderTrendViews();
     renderChartDataTables();
     renderRules();
     renderList();

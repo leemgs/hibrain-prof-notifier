@@ -38,6 +38,16 @@
 .chart-data-wrap td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
 .chart-data-wrap th{font-weight:800}
 .chart-reading summary:focus-visible{outline:2px solid #0f766e;outline-offset:3px}
+/* ⑦ 대학 × 트랙 구성표 (renderTrendViews) */
+.ut-scroll{overflow-x:auto;max-width:100%;margin-top:12px}
+.ut-table{border-collapse:separate;border-spacing:3px;width:100%;font-size:.8rem;font-variant-numeric:tabular-nums}
+.ut-table th{font-weight:700;color:var(--ink-2);padding:4px 6px;white-space:nowrap;text-align:center}
+.ut-table tbody th{text-align:left;max-width:11em;overflow:hidden;text-overflow:ellipsis}
+.ut-table td{text-align:center;border-radius:6px;padding:6px 4px;min-width:34px;color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--c,#0f766e) calc(var(--a)*85%),#f1f5f9)}
+.ut-table td.hot{color:#fff}
+.ut-table td.ut-sum,.ut-table td.ut-fit{background:none;font-weight:800}
+.ut-table td.ut-fit{color:#92400e}
+.ut-key{display:inline-block;width:.7em;height:.7em;border-radius:2px;margin-right:4px;vertical-align:baseline}
 </style>
 </head>
 <body>
@@ -125,6 +135,26 @@
         <div class="chart-box short"><canvas id="chart-synergy" role="img" aria-label="전공 키워드 히트 가로 막대 차트"></canvas></div>
         <details class="chart-reading"><summary>수치표 · 읽는 기준</summary><p>한 제목이 여러 키워드에 해당할 수 있으므로 막대 합계는 공고 수와 다를 수 있습니다.</p><div class="chart-data-wrap" id="chart-synergy-table"><p>차트 데이터를 불러오는 중입니다.</p></div></details>
         <p class="chart-note">AI · 인공지능 · SW · 소프트웨어 · 컴퓨터 · 데이터 · 반도체 · 전자 · 정보통신 · 로봇 · 보안 · 빅데이터 · 임베디드 · 클라우드</p>
+      </article>
+
+      <!-- 시간·대학 축 보기: data.json postings(start, track, university, fit)만 사용 -->
+      <article class="card chart-card span-2" id="trend-card">
+        <header>
+          <h3>⑥ 월별 공고 추이 · 트랙 구성</h3>
+          <p>모집 시작월(공고 기간의 시작일) 기준 공고 수, 트랙별로 쌓아 표시 · 막대 위 숫자 = 그 달 합계</p>
+        </header>
+        <div class="chart-box"><canvas id="chart-months" role="img" aria-label="모집 시작월별 트랙 누적 막대 차트"></canvas></div>
+        <p class="chart-note" id="chart-months-note"></p>
+        <details class="chart-reading"><summary>수치표 · 읽는 기준</summary><p>하이브레인 게시 기간의 시작일이 있는 공고만 월로 묶습니다. 수집이 시작되기 전의 달은 대학 전체 채용 규모를 뜻하지 않습니다.</p><div class="chart-data-wrap" id="chart-months-table"><p>차트 데이터를 불러오는 중입니다.</p></div></details>
+      </article>
+
+      <article class="card chart-card span-2" id="univ-track-card">
+        <header>
+          <h3>⑦ 대학 × 트랙 구성표</h3>
+          <p>수집 공고가 많은 대학 상위 12곳의 트랙별 공고 수 · 색이 진할수록 많음 · ⭐ = 56세 박사 적합 건수</p>
+        </header>
+        <div class="ut-scroll" id="univ-track-matrix"><p class="chart-note">데이터를 불러오는 중입니다.</p></div>
+        <p class="chart-note">③ 차트와 같은 상위 12개 대학 기준이며, 대학의 채용 성향이나 합격 가능성을 나타내지 않습니다.</p>
       </article>
     </section>
 
