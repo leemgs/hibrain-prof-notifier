@@ -9,7 +9,37 @@
   <link rel="stylesheet" href="assets/style.css">
   <script src="vendor/chart.umd.min.js" defer></script>
   <script src="assets/app.js" defer></script>
-<style>.doc-viz{box-sizing:border-box;max-width:100%;margin:1.4rem auto;padding:1.15rem;border:1px solid #64748b;border-radius:16px;background:#f8fafc;color:#172b4d;overflow-wrap:anywhere;text-align:left}.doc-viz h2{margin:0 0 .8rem!important;font-size:clamp(1.05rem,2.6vw,1.45rem)!important;color:inherit!important;line-height:1.45}.doc-viz ol{list-style:none!important;padding:0!important;margin:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px}.doc-viz li{position:relative;min-width:0;box-sizing:border-box;border:1px solid #94a3b8;border-top:4px solid #0f766e;padding:12px;border-radius:10px;background:#fff;color:#172b4d;list-style:none!important;margin:0!important}.doc-viz strong{display:block;font-size:.94rem;color:#115e59!important}.doc-viz .doc-viz-step{display:inline-block;border-radius:99px;background:#0f766e;color:white;font-weight:700;font-size:.77rem;padding:.15rem .5rem;margin-bottom:.4rem}.doc-viz p{font-size:.88rem;margin:.35rem 0 0!important;line-height:1.5;color:inherit!important}.doc-viz figcaption{font-size:.78rem;margin-top:.9rem;color:inherit;line-height:1.5}.doc-viz a{color:#075985!important;text-decoration:underline}.doc-viz a:focus-visible{outline:3px solid #0f766e;outline-offset:3px}@media(max-width:550px){.doc-viz{padding:.85rem}.doc-viz ol{grid-template-columns:repeat(2,minmax(0,1fr))}.doc-viz li{padding:9px}}@media(max-width:350px){.doc-viz ol{grid-template-columns:1fr}}@media(prefers-color-scheme:dark){.doc-viz{background:#172033;color:#f1f5f9}.doc-viz li{background:#273449;color:#f1f5f9}.doc-viz strong,.doc-viz a{color:#99f6e4!important}}</style></head>
+<style>
+/* Editorial reading guide: content-specific visual hierarchy and mobile layout. */
+.viz2{margin:1rem auto;padding:clamp(1rem,3vw,1.6rem);border:1px solid #cbd5e1;border-radius:16px;background:#f8fafc;color:#172b4d;overflow-wrap:anywhere;text-align:left}
+.viz2 h2,.viz2 h3{margin:0 0 .6rem!important;color:inherit!important;line-height:1.4}
+.viz2 p{margin:.3rem 0 .6rem!important;line-height:1.6;font-size:.92rem;color:inherit!important}
+.viz2 .viz2-kicker{font-size:.73rem;letter-spacing:.055em;font-weight:800;text-transform:uppercase;color:#0f766e!important;margin-bottom:.5rem!important}
+.viz2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:.9rem 0}
+.viz2-cell{box-sizing:border-box;border:1px solid #cbd5e1;border-top:4px solid #0f766e;border-radius:11px;background:#fff;color:#172b4d;padding:14px;min-width:0}
+.viz2-cell strong{display:block;color:#115e59!important;font-size:1rem!important}
+.viz2-cell .viz2-label{padding:.2rem .45rem;margin:0 0 .5rem;border-radius:5px;display:inline-block;font-size:.75rem;line-height:1.4;font-weight:700;background:#ccfbf1;color:#115e59}
+.viz2-cell.warning{border-top-color:#9a3412}
+.viz2-cell.warning .viz2-label{background:#ffedd5;color:#9a3412}
+.viz2 a{color:#075985!important;text-decoration:underline;text-underline-offset:3px;font-weight:650}
+.viz2 a:focus-visible,.viz2 summary:focus-visible{outline:3px solid #0f766e;outline-offset:3px}
+.viz2 .viz2-source{font-size:.79rem!important;margin:.6rem 0 0!important;color:inherit!important}
+.viz2 summary{cursor:pointer;font-weight:750;font-size:1rem;padding:.25rem 0;line-height:1.4}
+.viz2 .viz2-separator{border:0;border-top:1px solid #cbd5e1;margin:1rem 0}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]):not([data-theme="dark"]) .viz2{background:#f8fafc;color:#172b4d}}
+@media(max-width:540px){.viz2{padding:13px}.viz2-grid{gap:8px}}
+
+.chart-reading{margin:10px 0 0;padding:10px 12px;border-top:1px solid #cbd5e1;color:inherit;font-size:.87rem;line-height:1.55}
+.chart-reading summary{cursor:pointer;font-weight:700}
+.chart-reading p{margin:7px 0;color:var(--ink-2)}
+.chart-data-wrap{overflow:auto;max-width:100%}
+.chart-data-wrap table{border-collapse:collapse;width:100%;text-align:left;font-size:.82rem}
+.chart-data-wrap th,.chart-data-wrap td{border-bottom:1px solid #cbd5e1;padding:6px;overflow-wrap:anywhere}
+.chart-data-wrap td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.chart-data-wrap th{font-weight:800}
+.chart-reading summary:focus-visible{outline:2px solid #0f766e;outline-offset:3px}
+</style>
+</head>
 <body>
   <header class="hero">
     <div class="wrap">
@@ -30,11 +60,22 @@
   </header>
 
   <main class="wrap">
-<!-- Editorial visual summary: existing page, no added data. --><figure class="doc-viz" aria-label="공고를 검증하는 순서"><h2>공고를 검증하는 순서</h2><ol><li><span class="doc-viz-step">01</span><strong>수집</strong><p>대학·제목·마감 확인</p></li><li><span class="doc-viz-step">02</span><strong>필수요건</strong><p>전공·학위·경력·트랙 대조</p></li><li><span class="doc-viz-step">03</span><strong>원문 검증</strong><p>연구실적 및 서류 기준 확인</p></li><li><span class="doc-viz-step">04</span><strong>지원 판단</strong><p>적합도는 참고만, 채용확률 아님</p></li></ol><figcaption>자료: 이 페이지의 기존 안내를 시각화한 요약입니다. <a href="https://github.com/leemgs/hibrain-prof-notifier/blob/831391fe80f9f29786f6cb525214d0b8fa18509e/docs/index.html">기준 페이지 원문</a> · 최신 요건과 실제 데이터는 본문의 원문 및 공식 링크를 확인하세요.</figcaption></figure>
+<!-- Editorial visual summary: evidence-first reading guide. -->
+<section class="doc-viz viz2" aria-labelledby="guide-heading">
+  <p class="viz2-kicker">데이터 읽기 · Dashboard guide</p>
+  <h2 id="guide-heading">수집 신호에서 실제 지원 요건까지</h2>
+  <p>대시보드는 공고 제목 기반 1차 탐색 도구입니다. 공고 수와 점수는 공식 자격 판정·대학의 채용 성향·합격 확률이 아닙니다.</p>
+<div class="viz2-grid">
+<article class="viz2-cell"><span class="viz2-label">01 · 탐색</span><strong>전체 수집 현황</strong><p><a href="#kpis">핵심 지표</a>와 <a href="#chart-overview">차트</a>에서 트랙·마감 분포를 읽고 수집 범위를 파악합니다.</p></article>
+<article class="viz2-cell"><span class="viz2-label">02 · 선별</span><strong>관심 공고 좁히기</strong><p><a href="#postings-section">공고 목록</a>의 트랙·검색·모집 중 필터로 후보를 확인합니다. 점수가 높은 순서만으로 결정하지 않습니다.</p></article>
+<article class="viz2-cell warning"><span class="viz2-label">03 · 확인</span><strong>공고 원문 검증</strong><p>학교의 학위·전공·경력·연구실적·임용 조건·실제 서류 도착기한을 확인한 뒤 지원 여부를 결정합니다.</p></article>
+</div>
+  <p class="viz2-source">출처: 이 페이지의 <a href="data.json">수집 데이터(JSON)</a>와 <a href="#rules">공개 분류 규칙</a>. 데이터 생성 시각은 상단 표시, D-Day는 열람 시점(KST) 계산입니다.</p>
+</section>
 
     <section class="kpis" id="kpis" aria-label="핵심 지표"></section>
 
-    <div class="section-title">
+    <div class="section-title" id="chart-overview">
       <h2>📊 한눈에 보는 수집 현황</h2>
       <p>차트는 오늘(KST) 기준 D-Day로 다시 계산됩니다 · 막대를 누르면 세부 수치가 보입니다</p>
     </div>
@@ -46,6 +87,7 @@
           <p>산학·실무 / 비전임·초빙 / 연구·강의 vs 일반 전임(경쟁 높음)</p>
         </header>
         <div class="chart-box"><canvas id="chart-tracks" role="img" aria-label="트랙별 공고 수 도넛 차트"></canvas></div>
+        <details class="chart-reading"><summary>수치표 · 읽는 기준</summary><p>전체 수집 공고 기준. 판별 불가도 포함되므로 비율은 수집 범위의 구성입니다.</p><div class="chart-data-wrap" id="chart-tracks-table"><p>차트 데이터를 불러오는 중입니다.</p></div></details>
       </article>
 
       <article class="card chart-card">
@@ -54,6 +96,7 @@
           <p>오늘 기준 D-Day 구간별 공고 수 (적합 / 그 외)</p>
         </header>
         <div class="chart-box"><canvas id="chart-deadline" role="img" aria-label="마감 일정 분포 막대 차트"></canvas></div>
+        <details class="chart-reading"><summary>수치표 · 읽는 기준</summary><p>수집 공고를 열람 시점(KST)의 D-Day 구간으로 분류합니다. 실제 접수 시간은 원문 확인이 필요합니다.</p><div class="chart-data-wrap" id="chart-deadline-table"><p>차트 데이터를 불러오는 중입니다.</p></div></details>
       </article>
 
       <article class="card chart-card">
@@ -62,6 +105,7 @@
           <p>수집 공고가 많은 대학 상위 12곳 (적합 / 그 외)</p>
         </header>
         <div class="chart-box tall"><canvas id="chart-universities" role="img" aria-label="상위 대학별 공고 수 가로 막대 차트"></canvas></div>
+        <details class="chart-reading"><summary>수치표 · 읽는 기준</summary><p>수집 공고가 많은 상위 12개 대학 기준. 대학 전체 채용 규모나 합격률 순위가 아닙니다.</p><div class="chart-data-wrap" id="chart-universities-table"><p>차트 데이터를 불러오는 중입니다.</p></div></details>
       </article>
 
       <article class="card chart-card">
@@ -70,6 +114,7 @@
           <p>판별 가능한 공고의 적합도 점수 구간별 분포</p>
         </header>
         <div class="chart-box"><canvas id="chart-scores" role="img" aria-label="적합도 점수 분포 막대 차트"></canvas></div>
+        <details class="chart-reading"><summary>수치표 · 읽는 기준</summary><p>트랙 판별이 가능한 공고만 사용합니다. 점수는 공개 규칙에 따른 신호이지 합격 확률이 아닙니다.</p><div class="chart-data-wrap" id="chart-scores-table"><p>차트 데이터를 불러오는 중입니다.</p></div></details>
       </article>
 
       <article class="card chart-card span-2">
@@ -78,6 +123,7 @@
           <p>수집된 공고 제목에 등장한 전공/경력 시너지 키워드 (히트한 키워드만 표시)</p>
         </header>
         <div class="chart-box short"><canvas id="chart-synergy" role="img" aria-label="전공 키워드 히트 가로 막대 차트"></canvas></div>
+        <details class="chart-reading"><summary>수치표 · 읽는 기준</summary><p>한 제목이 여러 키워드에 해당할 수 있으므로 막대 합계는 공고 수와 다를 수 있습니다.</p><div class="chart-data-wrap" id="chart-synergy-table"><p>차트 데이터를 불러오는 중입니다.</p></div></details>
         <p class="chart-note">AI · 인공지능 · SW · 소프트웨어 · 컴퓨터 · 데이터 · 반도체 · 전자 · 정보통신 · 로봇 · 보안 · 빅데이터 · 임베디드 · 클라우드</p>
       </article>
     </section>

@@ -665,6 +665,48 @@
   }
 
   // ───────── 전체 렌더 ─────────
+
+  // Accessible table view of the existing chart data, not a new classification.
+  function renderChartDataTables() {
+    ['chart-tracks', 'chart-deadline', 'chart-universities', 'chart-scores', 'chart-synergy'].forEach(function (id) {
+      var container = document.getElementById(id + '-table');
+      if (!container) return;
+      container.textContent = '';
+      var chart = charts[id];
+      if (!chart || !chart.data || !chart.data.labels.length) {
+        var empty = document.createElement('p');
+        empty.textContent = '표시 가능한 차트 데이터가 없습니다. 원본 JSON 및 수집 기준을 확인하세요.';
+        container.appendChild(empty);
+        return;
+      }
+      var table = document.createElement('table');
+      var caption = document.createElement('caption');
+      caption.textContent = '차트에 표시된 실제 수치 (건)';
+      table.appendChild(caption);
+      var thead = document.createElement('thead');
+      var tr = document.createElement('tr');
+      function cell(tag, value, row, scope) {
+        var el = document.createElement(tag);
+        el.textContent = value == null ? '미확인' : String(value);
+        if (scope) el.setAttribute('scope', scope);
+        row.appendChild(el);
+      }
+      cell('th', '구분', tr, 'col');
+      chart.data.datasets.forEach(function (set) { cell('th', set.label || '공고 수', tr, 'col'); });
+      thead.appendChild(tr);
+      table.appendChild(thead);
+      var body = document.createElement('tbody');
+      chart.data.labels.forEach(function (label, i) {
+        var row = document.createElement('tr');
+        cell('th', label, row, 'row');
+        chart.data.datasets.forEach(function (set) { cell('td', set.data[i], row); });
+        body.appendChild(row);
+      });
+      table.appendChild(body);
+      container.appendChild(table);
+    });
+  }
+
   function renderAll() {
     var src = DATA.source || {};
     var s = computeStats();
@@ -677,6 +719,7 @@
     syncControls();
     renderKpis();
     renderCharts();
+    renderChartDataTables();
     renderRules();
     renderList();
     var foot = $('#foot-updated');
