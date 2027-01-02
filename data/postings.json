@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T11:49:04+09:00",
+  "updated_at": "2027-01-02T14:37:29+09:00",
   "source": "hibrain-prof-notifier 알림 Issue 아카이브 + main.py 실시간 수집",
   "postings": [
     {
@@ -2028,10 +2028,10 @@
       "university": "수원대학교",
       "title": "수원대학교 2027-1차 전임교원 초빙",
       "url": "https://m.hibrain.net/recruitment/recruits/3609299?pagekey=3609299&listType=RECOMM&pagesize=5&sortType=AD&limit=25&displayType=TIT&siteid=1&page=1",
-      "period": "26.12.23~26.12.31",
+      "period": "26.12.23~오늘마감",
       "first_seen": "2026-12-10T20:10:32+09:00",
-      "last_seen": "2026-12-27T11:21:58+09:00",
-      "issue": 381
+      "last_seen": "2026-12-31T12:30:36+09:00",
+      "issue": 385
     },
     {
       "id": "3608813",
@@ -2048,10 +2048,10 @@
       "university": "명지대학교",
       "title": "명지대학교 2027학년도 1학기 비전임교원 초빙",
       "url": "https://m.hibrain.net/recruitment/recruits/3609902?pagekey=3609902&listType=RECOMM&pagesize=5&sortType=AD&limit=25&displayType=TIT&siteid=1&page=1",
-      "period": "26.12.21~26.12.29",
+      "period": "26.12.21~오늘마감",
       "first_seen": "2026-12-16T01:34:31+09:00",
-      "last_seen": "2026-12-27T11:21:58+09:00",
-      "issue": 381
+      "last_seen": "2026-12-29T13:35:31+09:00",
+      "issue": 383
     },
     {
       "id": "3610247",
@@ -2068,20 +2068,20 @@
       "university": "수원여자대학교",
       "title": "수원여자대학교 2027학년도 1학기 제2차 전임교원 초빙",
       "url": "https://m.hibrain.net/recruitment/recruits/3610289?pagekey=3610289&listType=RECOMM&pagesize=5&sortType=AD&limit=25&displayType=TIT&siteid=1&page=1",
-      "period": "26.12.17~26.12.31",
+      "period": "26.12.17~내일마감",
       "first_seen": "2026-12-18T11:00:09+09:00",
-      "last_seen": "2026-12-27T11:21:58+09:00",
-      "issue": 381
+      "last_seen": "2026-12-30T12:21:05+09:00",
+      "issue": 384
     },
     {
       "id": "3610258",
       "university": "홍익대학교",
       "title": "홍익대학교 2027학년도 제1학기 비전임교원(겸임/초빙/강사) 초빙",
       "url": "https://m.hibrain.net/recruitment/recruits/3610258?pagekey=3610258&listType=RECOMM&pagesize=5&sortType=AD&limit=25&displayType=TIT&siteid=1&page=1",
-      "period": "26.12.18~내일마감",
+      "period": "26.12.18~오늘마감",
       "first_seen": "2026-12-19T10:57:21+09:00",
-      "last_seen": "2026-12-27T11:21:58+09:00",
-      "issue": 381
+      "last_seen": "2026-12-28T11:43:54+09:00",
+      "issue": 382
     },
     {
       "id": "3610264",
@@ -2117,11 +2117,71 @@
       "id": "3611123",
       "university": "수원과학대학교",
       "title": "수원과학대학교 2027학년도 1학기 교수 초빙",
-      "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3611123?pagekey=3611123&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
+      "url": "https://m.hibrain.net/recruitment/recruits/3611123?pagekey=3611123&listType=RECOMM&pagesize=5&sortType=AD&limit=25&displayType=TIT&siteid=1&page=1",
       "period": "26.12.28~27.01.07",
       "first_seen": "2026-12-25T11:56:33+09:00",
-      "last_seen": "2026-12-27T11:21:58+09:00",
-      "issue": 381
+      "last_seen": "2027-01-02T12:13:28+09:00",
+      "issue": 387
+    },
+    {
+      "id": "3611430",
+      "university": "오산대학교",
+      "title": "오산대학교 2027학년도 전임교원 초빙 (2차)",
+      "url": "https://m.hibrain.net/recruitment/recruits/3611430?pagekey=3611430&listType=RECOMM&pagesize=5&sortType=AD&limit=25&displayType=TIT&siteid=1&page=1",
+      "period": "26.12.29~27.01.13",
+      "first_seen": "2026-12-29T13:35:31+09:00",
+      "last_seen": "2027-01-02T12:13:28+09:00",
+      "issue": 387
+    },
+    {
+      "id": "3611487",
+      "university": "경희대학교",
+      "title": "강동경희대학교병원 임상교수 및 전임의 모집",
+      "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3611487?pagekey=3611487&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
+      "period": "26.12.23~26.12.31",
+      "first_seen": "2026-12-29T13:35:31+09:00",
+      "last_seen": "2026-12-29T13:35:31+09:00",
+      "issue": 383
+    },
+    {
+      "id": "3611508",
+      "university": "성균관대학교",
+      "title": "성균관대학교 정보통신대학 반도체융합공학과 객원교수 모집",
+      "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3611508?pagekey=3611508&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
+      "period": "26.12.29~27.01.03",
+      "first_seen": "2026-12-29T13:35:31+09:00",
+      "last_seen": "2026-12-29T13:35:31+09:00",
+      "issue": 383
+    },
+    {
+      "id": "3611614",
+      "university": "아주대학교",
+      "title": "아주대학교 경영대학 경영인텔리전스학과 대우교수 모집",
+      "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3611614?pagekey=3611614&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
+      "period": "26.12.29~27.01.05",
+      "first_seen": "2026-12-30T12:21:05+09:00",
+      "last_seen": "2026-12-30T12:21:05+09:00",
+      "issue": 384
+    },
+    {
+      "id": "3611808",
+      "university": "한국외국어대학교",
+      "title": "사이버한국외국어대학교 2027학년도 1학기 전임교원 초빙 (2차)",
+      "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3611808?pagekey=3611808&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
+      "period": "26.12.29~27.01.12",
+      "first_seen": "2026-12-31T12:30:36+09:00",
+      "last_seen": "2027-01-02T12:13:28+09:00",
+      "issue": 387
+    },
+    {
+      "id": "3611507",
+      "university": "한국외국어대학교",
+      "title": "한국외국어대학교 교육혁신원 연구교수 초빙(IR센터)",
+      "url": "https://m.hibrain.net/recruitment/categories/ARAGP/categories/ARA01/recruits/3611507?pagekey=3611507&listType=ING&pagesize=5&sortType=SORTDTM&cntType=ARAGP&limit=25&displayType=TIT&siteid=1&page=1",
+      "period": "26.12.29~27.01.12",
+      "first_seen": "2027-01-01T12:38:28+09:00",
+      "last_seen": "2027-01-02T12:13:28+09:00",
+      "issue": 387
     }
   ]
 }
